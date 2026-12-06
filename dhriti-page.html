@@ -937,7 +937,7 @@ canvas.gl { position: absolute; inset: 0; width: 100%; height: 100%; display: bl
 .pay__sum b { grid-column: 1; font-weight: 400; font-family: var(--sc-font-display); font-size: var(--sc-t-lg); }
 .pay__sum span { grid-column: 1; color: var(--d-mid); font-size: var(--sc-t-sm); }
 .pay__sum .pay__amt { grid-column: 2; grid-row: 1 / span 3; font-family: var(--sc-font-display); font-size: var(--sc-t-2xl); color: var(--d-accent); }
-.pay__tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.35rem; padding: 0.35rem; border-radius: 22px; background: rgba(255,246,239,0.05); border: 1px solid var(--d-line); }
+.pay__tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.35rem; padding: 0.35rem; border-radius: 22px; background: rgba(255,246,239,0.05); border: 1px solid var(--d-line); }
 .pay__tabs button { appearance: none; border: 0; border-radius: 999px; padding: 0.7rem 0.4rem; font: inherit; font-size: var(--sc-t-sm); color: var(--d-mid); background: transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; }
 .pay__tabs button svg { width: 18px; height: 18px; flex: none; }
 .pay__tabs button[aria-selected="true"] { background: var(--d-accent); color: #1D0E03; }
@@ -990,8 +990,7 @@ canvas.gl { position: absolute; inset: 0; width: 100%; height: 100%; display: bl
   .qr { grid-template-columns: 1fr; justify-items: center; text-align: center; }
   .banks { grid-template-columns: repeat(2, 1fr); }
   .pay__tabs { grid-template-columns: repeat(6, 1fr); }
-  .pay__tabs button { font-size: var(--sc-t-xs); gap: 0.3rem; grid-column: span 2; }
-  .pay__tabs button:nth-child(n+4) { grid-column: span 3; }
+  .pay__tabs button { font-size: var(--sc-t-xs); gap: 0.3rem; grid-column: span 3; }
   .pay__tabs button svg { width: 15px; height: 15px; }
 }
 
@@ -1758,7 +1757,6 @@ document.addEventListener("DOMContentLoaded",function(){
         <button type="button" role="tab" aria-selected="false" aria-controls="pm-card" id="pt-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6 15h4"/></svg>Card</button>
         <button type="button" role="tab" aria-selected="false" aria-controls="pm-nb" id="pt-nb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18"/></svg>Netbanking</button>
         <button type="button" role="tab" aria-selected="false" aria-controls="pm-wallet" id="pt-wallet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7.5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2h11"/><path d="M15.5 13.5h4.5"/><circle cx="16" cy="13.5" r=".6" fill="currentColor"/></svg>Wallet</button>
-        <button type="button" role="tab" aria-selected="false" aria-controls="pm-later" id="pt-later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Pay Later</button>
       </div>
 
       <div class="pay__pane" id="pm-upi" role="tabpanel" aria-labelledby="pt-upi">
@@ -1799,17 +1797,9 @@ document.addEventListener("DOMContentLoaded",function(){
       <div class="pay__pane" id="pm-wallet" role="tabpanel" aria-labelledby="pt-wallet" hidden>
         <div class="banks" data-group="wallet">
           <button type="button" class="bank" data-code="amazonpay" aria-pressed="true">Amazon Pay</button><button type="button" class="bank" data-code="phonepe" aria-pressed="false">PhonePe</button><button type="button" class="bank" data-code="mobikwik" aria-pressed="false">MobiKwik</button>
-          <button type="button" class="bank" data-code="airtelmoney" aria-pressed="false">Airtel Money</button><button type="button" class="bank" data-code="freecharge" aria-pressed="false">Freecharge</button><button type="button" class="bank" data-code="jiomoney" aria-pressed="false">JioMoney</button>
+          <button type="button" class="bank" data-code="airtelmoney" aria-pressed="false">Airtel Money</button>
         </div>
         <p class="pay__lead">You'll confirm in your wallet on the next screen, then come back here.</p>
-      </div>
-
-      <div class="pay__pane" id="pm-later" role="tabpanel" aria-labelledby="pt-later" hidden>
-        <div class="banks" data-group="later">
-          <button type="button" class="bank" data-code="lazypay" aria-pressed="true">LazyPay</button><button type="button" class="bank" data-code="simpl" aria-pressed="false">Simpl</button><button type="button" class="bank" data-code="icic" aria-pressed="false">ICICI PayLater</button>
-          <button type="button" class="bank" data-code="hdfc" aria-pressed="false">HDFC FlexiPay</button>
-        </div>
-        <p class="pay__lead">Pay ₹999 now with your Pay Later account and settle it later. Approve on the next screen.</p>
       </div>
 
       <button type="button" class="cta pay__go" id="payGo">Pay ₹999 with Google Pay</button>
