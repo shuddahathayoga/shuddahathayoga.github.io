@@ -1440,7 +1440,7 @@ document.addEventListener("DOMContentLoaded",function(){
       <h1 class="j-mega">Dhriti.</h1>
       <p class="j-tag">Classical Hatha Yoga, structured by Sadhguru</p>
       <p class="j-sub">21 days, live, with certified Sadhguru Gurukulam teachers.</p>
-      <div class="j-ctas"><a class="cta j-cta" data-cta href="#register">Register now <b>₹999</b></a></div>
+      <div class="j-ctas"><a class="cta j-cta" data-go="times" href="#times">Register now <b>₹999</b></a></div>
       <div class="hero-times" aria-label="Five daily batches, IST">
           <div class="hero-times__top"><span class="hero-times__l">5 daily batches &middot; 90 min each &middot; IST</span><label class="tzmini"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="sr-only">Show times for</span><select id="tz2" aria-label="Show batch times for"></select></label></div>
           <ul><li class="dawn-t">3:30 <i>am</i></li><li>6:00 <i>am</i></li><li>8:00 <i>am</i></li><li>4:00 <i>pm</i></li><li>6:00 <i>pm</i></li></ul>
@@ -1641,7 +1641,7 @@ document.addEventListener("DOMContentLoaded",function(){
 </main>
 
 <!-- sticky register bar -->
-<div class="j-bar" id="jbar" aria-hidden="true"><div class="j-bar__in"><span class="j-bar__t"><b>Dhriti</b><span data-b="pill">Begins 9 December &middot; Amavasya</span></span><a class="cta j-cta" data-cta href="#register" tabindex="-1">Register <b>₹999</b></a></div></div>
+<div class="j-bar" id="jbar" aria-hidden="true"><div class="j-bar__in"><span class="j-bar__t"><b>Dhriti</b><span data-b="pill">Begins 9 December &middot; Amavasya</span></span><a class="cta j-cta" data-go="times" href="#times" tabindex="-1">Register <b>₹999</b></a></div></div>
 
 
 
@@ -3481,6 +3481,7 @@ document.addEventListener("DOMContentLoaded",function(){
     rzp.open();
   }
   if (location.hash === "#register") setTimeout(openReg, 400);
+  [].forEach.call(document.querySelectorAll("[data-go]"), function (a) { a.addEventListener("click", function (e) { var t = document.getElementById(a.getAttribute("data-go")); if (!t) return; e.preventDefault(); t.scrollIntoView({ behavior: "smooth", block: "start" }); }); });
   window.__dhritiReady = true; [].forEach.call(document.querySelectorAll("[data-cta],a[href=\"#register\"]"), function (a) { a.style.opacity = ""; a.style.cursor = ""; }); if (window.__dhritiPending) setTimeout(openReg, 0);
 
   /* ---------- time zones: show batch times in the visitor's own time ---------- */
