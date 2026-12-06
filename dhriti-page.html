@@ -4073,7 +4073,7 @@ document.addEventListener("DOMContentLoaded",function(){
     });
     if (pick) pick.addEventListener("click", function (e) {
       e.preventDefault(); openReg();
-      var boxes = document.querySelectorAll('#f-batch input[type="checkbox"]');
+      var boxes = document.querySelectorAll('#f-batch input[type="radio"], #f-batch input[type="checkbox"]');
       [].forEach.call(boxes, function (b, j) { b.checked = j === chosen; b.dispatchEvent(new Event("change", { bubbles: true })); });
     });
     window.__dialOn(0);
