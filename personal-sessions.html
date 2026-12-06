@@ -939,7 +939,7 @@ unlock();
 
 <!-- side mala: same 21-bead scroll guide as the Dhriti home page (laptops and desktops; hidden on phones and tablets where the page text runs to the screen edge) -->
 <style>
-.sh-mala{position:fixed;z-index:60;right:max(14px,env(safe-area-inset-right,0px));top:50%;translate:0 -50%;display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 6px;transition:opacity 420ms cubic-bezier(.23,1,.32,1)}
+.sh-mala{position:fixed;z-index:60;right:max(14px,env(safe-area-inset-right,0px));top:50%;-webkit-transform:translateY(-50%);transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 6px;transition:opacity 420ms cubic-bezier(.23,1,.32,1)}
 .sh-mala::before{content:"";position:absolute;inset:4px auto;left:50%;width:1px;background:rgba(255,246,239,.2);z-index:-1}
 .sh-mala.off{opacity:0;pointer-events:none}
 .sh-mala .bead{position:relative;appearance:none;-webkit-appearance:none;border:0;padding:0;margin:0;cursor:pointer;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9C6A4E,#4A2616 70%);transition:transform 160ms cubic-bezier(.23,1,.32,1),box-shadow 240ms cubic-bezier(.23,1,.32,1)}
@@ -963,10 +963,11 @@ unlock();
   var meru=document.createElement("button");meru.type="button";meru.className="bead meru";meru.setAttribute("aria-label","Scroll to the end of the page");meru.addEventListener("click",function(){jump(1)});rail.appendChild(meru);
   function onScroll(){var m=document.documentElement.scrollHeight-innerHeight;
     rail.classList.toggle("off",m<120);
-    var g=Math.min(1,Math.max(0,scrollY/Math.max(1,m))),lit=Math.min(21,Math.round(g*21));
+    var y=window.pageYOffset||document.documentElement.scrollTop||document.body.scrollTop||0,g=Math.min(1,Math.max(0,y/Math.max(1,m))),lit=Math.min(21,Math.round(g*21));
     if(lit!==last){last=lit;rb.forEach(function(x,i){x.classList.toggle("lit",i<lit);x.classList.toggle("now",i===lit-1&&lit<21)})}
     meru.classList.toggle("lit",g>0.995)}
-  addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);
+  addEventListener("scroll",onScroll,{passive:true});document.addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);addEventListener("pageshow",onScroll);
+  var lastY=-1;setInterval(function(){var y=window.pageYOffset||document.documentElement.scrollTop||document.body.scrollTop||0;if(y!==lastY){lastY=y;onScroll()}},250);
   addEventListener("hashchange",function(){setTimeout(onScroll,60)});addEventListener("load",onScroll);
   try{new ResizeObserver(onScroll).observe(document.body)}catch(e){}
   onScroll()})();
