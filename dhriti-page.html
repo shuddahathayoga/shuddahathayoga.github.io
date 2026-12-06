@@ -11,6 +11,16 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script>/* early-cta: queue Register taps made before the page script is ready */
 document.addEventListener("click",function(e){if(window.__dhritiReady)return;var a=e.target.closest&&e.target.closest('[data-cta],a[href="#register"],#jPick');if(!a)return;e.preventDefault();window.__dhritiPending=a.id==="jPick"?"pick":"reg";a.style.opacity=".6";a.style.cursor="progress";},true);</script>
+<style>/* fit-times: batch section fills exactly one screen on every device */
+.j-times.fit{box-sizing:border-box;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:var(--fit-pt,72px)!important;padding-bottom:var(--fit-pb,72px)!important}
+.j-times.fit .j-h2{font-size:clamp(1.7rem,min(6.4vw,6.2svh),4.4rem);line-height:1.08}
+.j-times.fit .dial{width:var(--fit-dial,26rem)!important;height:var(--fit-dial,26rem);margin-top:var(--fit-gap,40px)!important}
+.j-times.fit .hero-times{margin-top:var(--fit-gap,40px)!important}
+@media (max-width:560px){.j-times.fit .j-pills{flex-wrap:nowrap!important;gap:5px!important;justify-content:center}.j-times.fit .j-pills li{padding:.5rem .5rem!important;font-size:.9rem!important;white-space:nowrap}}
+@media (max-width:370px){.j-times.fit .j-pills li{padding:.45rem .38rem!important;font-size:.8rem!important}}
+.j-bar.fit-off{translate:-50% 140%!important}
+.wa.fit-off{opacity:0!important;pointer-events:none!important;transition:opacity .3s}
+</style>
 </head>
 <body>
 <title>Dhriti 21-Day Hatha Yoga</title>
@@ -1480,7 +1490,7 @@ document.addEventListener("DOMContentLoaded",function(){
 
   <!-- 4 · the picture -->
   <section class="j-photo" id="jphoto">
-    <img src="dhriti-img/photo-mountain.jpg" alt="Meditation in front of the Velliangiri mountains" loading="lazy" decoding="async">
+    <img src="dhriti-img/photo-mountain.jpg" alt="Meditation in front of the Velliangiri mountains" width="1200" height="799" loading="lazy" decoding="async">
     <div class="j-photo__cap"><p class="j-big2">The classical way.<br>From your home.</p></div>
   </section>
 
@@ -3481,7 +3491,14 @@ document.addEventListener("DOMContentLoaded",function(){
     rzp.open();
   }
   if (location.hash === "#register") setTimeout(openReg, 400);
-  [].forEach.call(document.querySelectorAll("[data-go]"), function (a) { a.addEventListener("click", function (e) { var t = document.getElementById(a.getAttribute("data-go")); if (!t) return; e.preventDefault(); t.scrollIntoView({ behavior: "smooth", block: "start" }); }); });
+  [].forEach.call(document.querySelectorAll("[data-go]"), function (a) { a.addEventListener("click", function (e) { var t = document.getElementById(a.getAttribute("data-go")); if (!t) return; e.preventDefault(); t.scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(function () { if (Math.abs(t.getBoundingClientRect().top) > 4) t.scrollIntoView({ behavior: "smooth", block: "start" }); }, 900); }); });
+  (function fitTimes(){var t=document.getElementById("times");if(!t)return;var w=t.firstElementChild,d=t.querySelector(".dial"),bar=document.getElementById("jbar"),tz=t.querySelector(".j-tz")||w.lastElementChild;if(!w||!d)return;t.classList.add("fit");var hideBar=false;
+function run(pb){var vh=innerHeight;var pt=Math.round(Math.max(64,Math.min(110,vh*0.09)));var gap=Math.round(Math.max(10,Math.min(40,vh*0.028)));t.style.setProperty("--fit-pt",pt+"px");t.style.setProperty("--fit-pb",pb+"px");t.style.setProperty("--fit-gap",gap+"px");t.style.setProperty("--fit-dial","0px");
+var used=0;[].forEach.call(w.children,function(c){var cs=getComputedStyle(c);used+=c.offsetHeight+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom)});var s=Math.min(416,w.clientWidth*0.86,vh-pt-pb-used-6);s=Math.max(120,Math.floor(s));t.style.setProperty("--fit-dial",s+"px");return s}
+function fit(){var bh=bar?bar.offsetHeight:0;var s=run(bh+44);hideBar=false;if(s<200&&innerWidth<760){hideBar=true;run(28)}}
+function onScroll(){if(!bar)return;var r=t.getBoundingClientRect();bar.classList.toggle("fit-off",hideBar&&r.top<innerHeight*0.5&&r.bottom>innerHeight*0.5);var wa=document.getElementById("wa");if(wa)wa.classList.toggle("fit-off",innerWidth<760&&r.top<innerHeight*0.5&&r.bottom>innerHeight*0.5)}
+fit();var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(fit,120)});addEventListener("load",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener("scroll",onScroll,{passive:true});onScroll();window.__fitTimes=fit;})();
+
   window.__dhritiReady = true; [].forEach.call(document.querySelectorAll("[data-cta],a[href=\"#register\"]"), function (a) { a.style.opacity = ""; a.style.cursor = ""; }); if (window.__dhritiPending) setTimeout(openReg, 0);
 
   /* ---------- time zones: show batch times in the visitor's own time ---------- */
