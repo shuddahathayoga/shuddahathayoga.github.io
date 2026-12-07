@@ -207,6 +207,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
    Driven by the engine. Restyle your own markup, not these.                */
 
 .sc-act--pinned { position: relative; }
+/* Reserve pinned sections' scroll height before the script runs, so nothing jumps on load (CLS). Must match layout(): span x 100vh. */
+:is([data-sc-act="pin"], [data-sc-act="pan"], [data-sc-act="scrub"])[data-sc-span="1.2"] { height: 120vh; }
+:is([data-sc-act="pin"], [data-sc-act="pan"], [data-sc-act="scrub"])[data-sc-span="1.6"] { height: 160vh; }
+:is([data-sc-act="pin"], [data-sc-act="pan"], [data-sc-act="scrub"])[data-sc-span="1.8"] { height: 180vh; }
+:is([data-sc-act="pin"], [data-sc-act="pan"], [data-sc-act="scrub"])[data-sc-span="3.6"] { height: 360vh; }
 .sc-stage {
   position: sticky; top: 0;
   height: 100vh; height: 100svh;
@@ -587,6 +592,14 @@ canvas.gl { position: absolute; inset: 0; width: 100%; height: 100%; display: bl
 .hero-times li i { font-style: normal; font-family: var(--sc-font-text); font-size: 0.78em; letter-spacing: 0.06em; color: var(--d-soft); margin-left: 0.15em; }
 @media (max-width: 420px) { .hero-times ul { gap: 5px; } .hero-times li { padding: 0.38em 0.5em; font-size: 0.72rem; } .hero-times li i { font-size: 0.72em; margin-left: 0.1em; } }
 .hero-times li.dawn-t { border-color: rgba(242,166,90,0.55); background: rgba(242,166,90,0.1); }
+.hero-pick li { cursor: pointer; transition: background-color 260ms, color 260ms, border-color 260ms, box-shadow 260ms, transform 260ms cubic-bezier(.2,.7,.2,1); -webkit-tap-highlight-color: transparent; }
+.hero-pick li.on { background: #F2A65A; border-color: #F2A65A; color: #1D0E03; box-shadow: 0 10px 30px -10px rgba(242,166,90,0.75); transform: translateY(-2px) scale(1.04); }
+.hero-pick li.on i { color: rgba(29,14,3,0.7); }
+.hero-pick li:focus-visible { outline: 2px solid #F2A65A; outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .hero-pick li:not(.on):hover { background: rgba(242,166,90,0.14); border-color: rgba(242,166,90,0.45); } }
+.hero-pick li.on .daytag, .j-pills li.on .daytag { color: #1D0E03; background: rgba(29,14,3,0.12); }
+.tzmini { box-shadow: inset 0 0 0 1px rgba(242,166,90,0.35); transition: box-shadow 200ms, background-color 200ms; }
+.tzmini:hover, .tzmini:focus-within { box-shadow: inset 0 0 0 1px rgba(242,166,90,0.8); background: rgba(242,166,90,0.08); }
 .hero-beat2 { position: absolute; z-index: 20; left: var(--sc-gutter); bottom: clamp(3rem, 12vh, 7rem); width: min(30rem, 44vw); }
 .hero-beat2 p { margin: 0; font-family: var(--sc-font-display); font-size: var(--sc-t-2xl); line-height: 1.15; text-wrap: balance; }
 .hero-beat2 small { display: block; margin-top: var(--sc-3); color: var(--sc-ink-soft); font-size: var(--sc-t-sm); }
@@ -1217,6 +1230,17 @@ canvas.gl { position: absolute; inset: 0; width: 100%; height: 100%; display: bl
 .j-word__stage { overflow: clip; }
 .j-mtn { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 .j-word__copy { position: relative; z-index: 1; }
+/* Dhriti -> Fortitude: a dictionary-style head so the English word reads as the meaning */
+.j-def { margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 0.55rem; }
+.j-def__dev { font-family: "Tiro Devanagari Sanskrit", var(--sc-font-display), serif; font-size: clamp(2.4rem, 1.6rem + 3.2vw, 4rem); line-height: 1.15; color: var(--d-accent); text-shadow: 0 0 28px rgba(242,166,90,0.28); }
+.j-def__meta { display: flex; align-items: center; justify-content: center; gap: 0.7em; font-size: clamp(0.72rem, 0.66rem + 0.3vw, 0.86rem); letter-spacing: 0.24em; text-transform: uppercase; color: var(--d-soft); white-space: nowrap; }
+.j-def__meta::before, .j-def__meta::after { content: ""; width: clamp(1.5rem, 4vw, 3rem); height: 1px; background: linear-gradient(90deg, transparent, rgba(242,166,90,0.7)); }
+.j-def__meta::after { background: linear-gradient(90deg, rgba(242,166,90,0.7), transparent); }
+.j-def__meta b { font-weight: 400; color: var(--d-ink); }
+.j-def__meta span { color: rgba(242,166,90,0.8); letter-spacing: 0; }
+.j-def__meta em { font-family: var(--sc-font-display); font-style: italic; text-transform: none; letter-spacing: 0.02em; font-size: 1.15em; color: var(--d-mid); }
+.j-word .j-def + .j-big { margin-top: 0.12em; }
+.j-word__copy { text-align: center; }
 .j-word__copy .j-lead, .j-word__copy .j-quote { text-shadow: 0 2px 18px rgba(3,26,22,0.95), 0 0 2px rgba(3,26,22,0.8); }
 .j-word .j-letters { perspective: 900px; transform-origin: 50% 100%; transform: rotateX(calc((1 - min(1, var(--sc-p, 0) * 3)) * 38deg)); transition: transform 120ms linear; }
 @media (prefers-reduced-motion: reduce) { .j-word .j-letters { transform: none; } }
@@ -1450,10 +1474,10 @@ document.addEventListener("DOMContentLoaded",function(){
       <h1 class="j-mega">Dhriti.</h1>
       <p class="j-tag">Classical Hatha Yoga, structured by Sadhguru</p>
       <p class="j-sub">21 days, live, with certified Sadhguru Gurukulam teachers.</p>
-      <div class="j-ctas"><a class="cta j-cta" data-go="times" href="#times">Register now <b>₹999</b></a></div>
+      <div class="j-ctas"><a class="cta j-cta" id="jHeroCta" data-go="times" href="#times">Register now <b>₹999</b></a></div>
       <div class="hero-times" aria-label="Five daily batches, IST">
-          <div class="hero-times__top"><span class="hero-times__l">5 daily batches &middot; 90 min each &middot; IST</span><label class="tzmini"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="sr-only">Show times for</span><select id="tz2" aria-label="Show batch times for"></select></label></div>
-          <ul><li class="dawn-t">3:30 <i>am</i></li><li>6:00 <i>am</i></li><li>8:00 <i>am</i></li><li>4:00 <i>pm</i></li><li>6:00 <i>pm</i></li></ul>
+          <div class="hero-times__top"><span class="hero-times__l" data-nozone>5 daily batches &middot; 90 min each</span><label class="tzmini"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="sr-only">Show times for</span><select id="tz2" aria-label="Show batch times for"></select></label></div>
+          <ul class="hero-pick" role="radiogroup" aria-label="Choose a batch time"><li class="on" role="radio" tabindex="0" aria-checked="true">3:30 <i>am</i></li><li role="radio" tabindex="-1" aria-checked="false">6:00 <i>am</i></li><li role="radio" tabindex="-1" aria-checked="false">8:00 <i>am</i></li><li role="radio" tabindex="-1" aria-checked="false">4:00 <i>pm</i></li><li role="radio" tabindex="-1" aria-checked="false">6:00 <i>pm</i></li></ul>
         </div>
     </div>
     <div class="j-beat" data-sc-cue="0.5 1 0.12 0">
@@ -1468,7 +1492,7 @@ document.addEventListener("DOMContentLoaded",function(){
     <div data-sc-stage class="j-word__stage">
     <canvas class="j-mtn" id="fortmtn" aria-hidden="true"></canvas>
     <div class="wrap j-center j-word__copy">
-      <p class="j-eyebrow" data-sc-cue="0 1 0.06 0">धृति &middot; Dhriti</p>
+      <p class="j-def" data-sc-cue="0 1 0.06 0"><span class="j-def__dev" lang="sa">धृति</span><span class="j-def__meta"><b>Dhriti</b><span aria-hidden="true">&middot;</span>Sanskrit<span aria-hidden="true">&middot;</span><em>means</em></span></p>
       <h2 class="j-big j-letters" aria-label="Fortitude.">Fortitude.</h2>
       <p class="j-lead" data-sc-cue="0.22 1 0.12 0">The capacity to hold on to something. Built one session at a time, from new moon to full moon.</p>
       <blockquote class="j-quote" data-sc-cue="0.5 1 0.14 0">&ldquo;Classical Hatha Yoga is a complete path by itself. If you give yourself totally to this process, you can make yourself the way you want.&rdquo;<cite>- Sadhguru</cite></blockquote>
@@ -3551,7 +3575,7 @@ fit();var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout
         b.innerHTML = ist ? IST_TXT[i] : r.txt + tag(r.tag);
         if (!ist) { if (!extra) { extra = document.createElement("em"); extra.className = "bt__ist"; lab.appendChild(extra); } extra.textContent = IST_TXT[i] + " IST"; } else if (extra) extra.remove();
       });
-      if (heroL) { var hl = ist ? "5 daily batches &middot; 90 min each &middot; IST" : "5 daily batches &middot; 90 min each &middot; " + name; [].forEach.call(document.querySelectorAll(".hero-times__l"), function (x) { x.innerHTML = hl; }); }
+      if (heroL) { var hl = ist ? "5 daily batches &middot; 90 min each &middot; IST" : "5 daily batches &middot; 90 min each &middot; " + name; [].forEach.call(document.querySelectorAll(".hero-times__l"), function (x) { x.innerHTML = x.hasAttribute("data-nozone") ? "5 daily batches &middot; 90 min each" : hl; }); }
       if (cbL) cbL.innerHTML = ist ? "Choose one batch &middot; each session is 90 minutes &middot; IST" : "Choose one batch &middot; each session is 90 minutes &middot; " + name;
       if (hint) hint.textContent = ist ? "All timings are IST. You can pick more than one." : "Times shown in " + name + ", with IST below. You can pick more than one.";
       window.__tzNow = [tz, ist ? "IST" : name]; if (window.__dialTZ) window.__dialTZ(tz, ist ? "IST" : name);
@@ -3836,7 +3860,7 @@ fit();var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout
     /* arcs */
     var arcs = B.map(function (s, i) {
       var p = el("path", { d: arc(s.h0, s.h1, R), fill: "none", stroke: D.slot, "stroke-width": 13, "stroke-linecap": "round", pathLength: "100", "stroke-dasharray": "100", "stroke-dashoffset": reduce ? "0" : "100", style: "cursor:pointer;transition:stroke-dashoffset 900ms cubic-bezier(.2,.7,.2,1) " + (i * 140) + "ms, stroke 500ms, stroke-width 500ms" });
-      p.addEventListener("mouseenter", function () { hold = true; setActive(i); }); p.addEventListener("mouseleave", function () { hold = false; });
+      p.addEventListener("mouseenter", function () { if (locked) return; hold = true; setActive(i); }); p.addEventListener("mouseleave", function () { hold = false; });
       return p;
     });
     /* centre text */
@@ -3846,8 +3870,8 @@ fit();var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout
     var t2 = el("text", { x: 0, y: 24, "text-anchor": "middle", "font-size": "9", fill: D.soft, "font-family": "Questrial, sans-serif", "letter-spacing": "0.6" }, cg);
     var t3 = el("text", { x: 0, y: 40, "text-anchor": "middle", "font-size": "7.5", fill: D.hot, "font-family": "Questrial, sans-serif", "letter-spacing": "1.2" }, cg);
     var rows = [].slice.call(document.querySelectorAll(".slot"));
-    rows.forEach(function (r, i) { r.addEventListener("mouseenter", function () { hold = true; setActive(i); }); r.addEventListener("mouseleave", function () { hold = false; }); r.addEventListener("click", function () { setActive(i); }); });
-    var cur = -1, ang = 0, target = 0, hold = false, seen = false, inView = false, lastSwitch = 0;
+    rows.forEach(function (r, i) { r.addEventListener("mouseenter", function () { if (locked) return; hold = true; setActive(i); }); r.addEventListener("mouseleave", function () { hold = false; }); r.addEventListener("click", function () { if (window.__dialPick) window.__dialPick(i); else setActive(i); }); });
+    var cur = -1, ang = 0, target = 0, hold = false, seen = false, inView = false, heroView = false, locked = false, lastSwitch = 0;
     var ZN = "IST", O = B.map(function (b) { return { h0: b.h0, h1: b.h1, t: b.t, e: b.e }; });
     function locT(tz, h) { var ms = Date.UTC(BATCH.y, BATCH.m, BATCH.d, Math.floor(h), Math.round((h % 1) * 60)) - 330 * 60000, q = {};
       new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "numeric", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date(ms)).forEach(function (x) { q[x.type] = x.value; });
@@ -3860,6 +3884,7 @@ fit();var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout
     };
     window.__dialHour = function (i) { return B[i].h0; }; window.__dialLabel = function (i) { return B[i].t; };
     window.__dialSet = function (i) { setActive(i); }; window.__dialHold = function (v) { hold = v; if (!v) lastSwitch = performance.now(); };
+    window.__dialLock = function () { locked = true; }; window.__dialLocked = function () { return locked; };
     function setActive(i) {
       if (i === cur) return; cur = i; lastSwitch = performance.now();
       var s = B[i], mid = (s.h0 + s.h1) / 2, tg = mid / 24 * 360;
@@ -3872,10 +3897,11 @@ fit();var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout
     var spin = 0, prev = 0;
     function loop(t) {
       var dt = prev ? Math.min(64, t - prev) : 16; prev = t;
+      if (!locked && !hold && heroView && !inView && t - lastSwitch > 2800) setActive((cur + 1) % B.length);
       if (inView) {
         spin = (spin + dt * 0.004) % 360; ring.setAttribute("transform", "rotate(" + spin + ")");
         ang += (target - ang) * Math.min(1, dt * 0.006); hand.setAttribute("transform", "rotate(" + ang + ")");
-        if (!hold && seen && t - lastSwitch > 2800) setActive((cur + 1) % B.length);
+        if (!hold && !locked && seen && t - lastSwitch > 2800) setActive((cur + 1) % B.length);
       }
       requestAnimationFrame(loop);
     }
@@ -3886,6 +3912,8 @@ fit();var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout
       if (inView && !seen) { seen = true; lastSwitch = performance.now(); arcs.forEach(function (p) { p.setAttribute("stroke-dashoffset", "0"); }); }
     }, { threshold: 0.35 });
     io.observe(svg);
+    var heroPick = document.querySelector(".hero-pick");
+    if (heroPick) new IntersectionObserver(function (en) { heroView = en[0].isIntersecting; if (heroView) lastSwitch = performance.now(); }, { threshold: 0.6 }).observe(heroPick);
     if (window.__tzNow) window.__dialTZ(window.__tzNow[0], window.__tzNow[1]);
     if (!reduce) requestAnimationFrame(loop);
   })();
@@ -4050,7 +4078,7 @@ fit();var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout
   /* interactive dial: pills <-> dial, sky colours, sun/moon, pre-ticked batch */
   (function () {
     var svg = document.getElementById("dial"); if (!svg || !window.__dialSet) return;
-    var pills = [].slice.call(document.querySelectorAll(".j-pills li")), pickT = document.getElementById("jPickT"), pick = document.getElementById("jPick");
+    var pills = [].slice.call(document.querySelectorAll(".j-pills li")), heroPills = [].slice.call(document.querySelectorAll(".hero-pick li")), allPills = pills.concat(heroPills), pickT = document.getElementById("jPickT"), pick = document.getElementById("jPick"), heroCta = document.getElementById("jHeroCta");
     var stops = svg.querySelectorAll("#dayg stop"), NS = "http://www.w3.org/2000/svg";
     var SKY = [["#0B1E3A", "#23406B"], ["#F7B9A1", "#FBE3D2"], ["#FCE7B0", "#FFF6E4"], ["#F6C68B", "#FCE6C8"], ["#C9634A", "#7E5A9B"]];
     var BODY = [["#F6EBD6", "rgba(246,235,214,0.35)"], ["#F2A65A", "rgba(242,166,90,0.3)"], ["#F7C14B", "rgba(247,193,75,0.3)"], ["#E98A3E", "rgba(233,138,62,0.3)"], ["#D9532C", "rgba(217,83,44,0.32)"]];
@@ -4065,21 +4093,26 @@ fit();var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout
       [].forEach.call(starG.children, function (st) { st.style.opacity = k === 0 ? (0.35 + Math.random() * 0.6) : 0; });
       if (core) { core.setAttribute("fill", BODY[k][0]); core.setAttribute("r", k === 0 ? 7 : 5.5); }
       if (halo) halo.setAttribute("fill", BODY[k][1]);
-      pills.forEach(function (p, j) { p.classList.toggle("on", j === i); p.setAttribute("aria-checked", j === i ? "true" : "false"); p.tabIndex = j === i ? 0 : -1; });
+      [pills, heroPills].forEach(function (g) { g.forEach(function (p, j) { p.classList.toggle("on", j === i); p.setAttribute("aria-checked", j === i ? "true" : "false"); p.tabIndex = j === i ? 0 : -1; }); });
       var shown = window.__dialLabel ? window.__dialLabel(i) : labels[i];
       if (pickT) pickT.textContent = shown;
+      if (heroCta && window.__dialLocked && window.__dialLocked()) heroCta.innerHTML = "Register for the <b>" + shown + "</b> batch";
     };
-    function choose(i, sticky) { window.__dialHold(true); window.__dialSet(i); clearTimeout(holdT); if (!sticky) holdT = setTimeout(function () { window.__dialHold(false); }, 6000); }
-    pills.forEach(function (p, i) {
-      p.addEventListener("mouseenter", function () { choose(i, true); });
-      p.addEventListener("mouseleave", function () { holdT = setTimeout(function () { window.__dialHold(false); }, 2500); });
+    function locked() { return window.__dialLocked && window.__dialLocked(); }
+    function preview(i) { if (locked()) return; clearTimeout(holdT); window.__dialHold(true); window.__dialSet(i); }
+    function choose(i) { clearTimeout(holdT); window.__dialLock(); window.__dialHold(true); window.__dialSet(i); window.__dialOn(i); }
+    window.__dialPick = choose;
+    [pills, heroPills].forEach(function (g) { g.forEach(function (p, i) {
+      p.addEventListener("mouseenter", function () { preview(i); });
+      p.addEventListener("mouseleave", function () { if (!locked()) holdT = setTimeout(function () { window.__dialHold(false); }, 2500); });
       p.addEventListener("click", function () { choose(i); });
       p.addEventListener("keydown", function (e) {
         var n = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
-        if (n) { e.preventDefault(); var j = (i + n + pills.length) % pills.length; choose(j); pills[j].focus(); }
+        if (n) { e.preventDefault(); var j = (i + n + g.length) % g.length; choose(j); g[j].focus(); }
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(i); }
       });
-    });
+    }); });
+    if (heroCta && pick) heroCta.addEventListener("click", function (e) { if (!locked()) return; e.preventDefault(); e.stopImmediatePropagation(); pick.click(); }, true);
     if (pick) pick.addEventListener("click", function (e) {
       e.preventDefault(); openReg();
       var boxes = document.querySelectorAll('#f-batch input[type="radio"], #f-batch input[type="checkbox"]');
