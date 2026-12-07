@@ -1371,7 +1371,13 @@ canvas.gl { position: absolute; inset: 0; width: 100%; height: 100%; display: bl
   .snav .snav-btn{display:inline-flex;min-height:40px}
 }
 .snav-links{display:flex;gap:2px}
-
+.snav-links{position:relative}
+.snav-links a{position:relative;z-index:1;transition:background .2s,color .18s}
+.snav-pill{position:absolute;z-index:0;left:0;top:0;border-radius:999px;background:linear-gradient(180deg,#F6B472,#E8924A);box-shadow:0 6px 18px -8px rgba(242,166,90,.8);pointer-events:none;opacity:0;transition:transform .26s cubic-bezier(.3,.7,.2,1),width .26s cubic-bezier(.3,.7,.2,1),height .26s cubic-bezier(.3,.7,.2,1)}
+.snav-links.moving .snav-pill{opacity:1}
+.snav-links.moving a[aria-current="page"]{background:none;color:#D6E3DE}
+.snav-links.moving a.snav-to{color:#1D0E03;background:none}
+@media (prefers-reduced-motion:reduce){.snav-pill{transition:none}}
 
 </style>
 <nav class="snav" id="snav" aria-label="Site">
@@ -1384,6 +1390,34 @@ canvas.gl { position: absolute; inset: 0; width: 100%; height: 100%; display: bl
     <a href="https://www.shuddahathayoga.com/contact-10" target="_top">Contact</a>
   </div>
 </nav>
+<script>
+(function () {
+  var box = document.getElementById("snav-links"); if (!box) return;
+  var pill = document.createElement("span"); pill.className = "snav-pill"; pill.setAttribute("aria-hidden", "true"); box.insertBefore(pill, box.firstChild);
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches, going = false;
+  function place(a, animate) {
+    if (!animate) pill.style.transition = "none";
+    pill.style.width = a.offsetWidth + "px"; pill.style.height = a.offsetHeight + "px";
+    pill.style.transform = "translate(" + a.offsetLeft + "px," + a.offsetTop + "px)";
+    if (!animate) { void pill.offsetWidth; pill.style.transition = ""; }
+  }
+  function reset() { going = false; box.classList.remove("moving"); [].forEach.call(box.querySelectorAll("a.snav-to"), function (x) { x.classList.remove("snav-to"); }); }
+  box.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a"); if (!a || !box.contains(a)) return;
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var cur = box.querySelector('a[aria-current="page"]'); if (!cur || a === cur) return;
+    e.preventDefault(); if (going) return; going = true;
+    var href = a.href;
+    function go() { try { window.open(href, "_top"); } catch (err) { location.href = href; } }
+    if (reduce) { go(); return; }
+    place(cur, false); box.classList.add("moving"); a.classList.add("snav-to");
+    place(a, true);
+    setTimeout(go, 230);
+    setTimeout(reset, 4000);
+  });
+  window.addEventListener("pageshow", function (ev) { if (ev.persisted) reset(); });
+})();
+</script>
 <script>(function(){var n=document.getElementById("snav");if(!n)return;var b=n.querySelector(".snav-btn");b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)});document.addEventListener("click",function(e){if(!n.contains(e.target)){n.classList.remove("open");b.setAttribute("aria-expanded","false")}});document.addEventListener("keydown",function(e){if(e.key==="Escape"){n.classList.remove("open");b.setAttribute("aria-expanded","false")}})})();</script>
 
 <nav class="mala" id="mala" aria-label="Page progress, 21 beads for 21 days"></nav>
