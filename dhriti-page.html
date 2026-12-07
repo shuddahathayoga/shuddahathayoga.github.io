@@ -1241,6 +1241,17 @@ canvas.gl { position: absolute; inset: 0; width: 100%; height: 100%; display: bl
 .j-def__meta em { font-family: var(--sc-font-display); font-style: italic; text-transform: none; letter-spacing: 0.02em; font-size: 1.15em; color: var(--d-mid); }
 .j-word .j-def + .j-big { margin-top: 0.12em; }
 .j-word__copy { text-align: center; }
+@media (max-height: 820px) {
+  .j-def { flex-direction: row; justify-content: center; gap: 1rem; }
+  .j-def__dev { font-size: clamp(2rem, 1.4rem + 2.4vh, 2.8rem); }
+  .j-word .j-big { font-size: min(clamp(3.6rem, 1.5rem + 9vw, 8.5rem), 17vh); }
+  .j-word .j-quote { margin-top: 1.5rem; }
+}
+@media (max-height: 820px) and (max-width: 420px) {
+  .j-def { gap: 0.6rem; }
+  .j-def__meta { letter-spacing: 0.16em; gap: 0.5em; }
+  .j-def__meta::before, .j-def__meta::after { display: none; }
+}
 .j-word__copy .j-lead, .j-word__copy .j-quote { text-shadow: 0 2px 18px rgba(3,26,22,0.95), 0 0 2px rgba(3,26,22,0.8); }
 .j-word .j-letters { perspective: 900px; transform-origin: 50% 100%; transform: rotateX(calc((1 - min(1, var(--sc-p, 0) * 3)) * 38deg)); transition: transform 120ms linear; }
 @media (prefers-reduced-motion: reduce) { .j-word .j-letters { transform: none; } }
@@ -1413,6 +1424,20 @@ canvas.gl { position: absolute; inset: 0; width: 100%; height: 100%; display: bl
 .bead{position:relative}
 .bead::after{content:"";position:absolute;inset:-12px -14px}
 :where(a,button,select,input,summary,[tabindex]):focus-visible{outline:2px solid #F2A65A;outline-offset:3px}
+/* Batch pills on phones: an even five-column row that always fits the screen.
+   Time on top, am/pm beneath, the day shift as a small corner badge. */
+@media (max-width: 480px) {
+  .j-hero .hero-times { width: 100%; }
+  .hero-pick, .j-pills, .j-times.fit .j-pills { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px !important; width: 100%; max-width: 23rem; margin-inline: auto !important; padding: 0; justify-self: stretch; }
+  .hero-pick li, .j-pills li, .j-times.fit .j-pills li, .j .j-times__box li {
+    position: relative; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 0.55rem 0.15rem 0.5rem !important; border-radius: 16px; font-size: clamp(0.92rem, 0.55rem + 1.9vw, 1.05rem) !important; line-height: 1.05; white-space: nowrap; text-align: center;
+  }
+  .hero-pick li i, .j-pills li i { margin: 0.18rem 0 0 !important; font-size: 0.6rem !important; letter-spacing: 0.1em; line-height: 1; }
+  .hero-pick li .daytag, .j-pills li .daytag { position: absolute; top: -7px; right: -3px; margin: 0; padding: 0.12em 0.38em; font-size: 0.5rem; letter-spacing: 0.04em; line-height: 1.2; border-radius: 999px; background: #3A2A16; color: #FFD9A8; box-shadow: 0 0 0 2px #04211C; }
+  .hero-pick li.on .daytag, .j-pills li.on .daytag { background: #1D0E03; color: #FFD9A8; }
+  .hero-pick li.on, .j-pills li.on { transform: translateY(-2px) scale(1.03); }
+}
 </style>
 <script id="ux-js">
 /* Blur-first validation: check a field when the visitor leaves it, clear the error as soon as they fix it */
@@ -3932,7 +3957,13 @@ fit();var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout
     meru.classList.toggle("lit", meruLit);
     var wk = weeksSec && weeksSec.getBoundingClientRect(), inWeeks = wk && wk.top < innerHeight * 0.6 && wk.bottom > innerHeight * 0.4;
     if (closeSec) rail.classList.toggle("off", inWeeks || closeSec.getBoundingClientRect().top < innerHeight * 0.55);
-    if (waBtn) waBtn.classList.toggle("off", scrollY < innerHeight * 0.5 || scrollY > maxS() - 90);
+    if (waBtn) waBtn.classList.toggle("off", scrollY < innerHeight * 0.5 || scrollY > maxS() - 90 || waCovers());
+  }
+  /* keep the WhatsApp button from sitting on top of the batch pills or the batch Register button */
+  var waGuard = [".hero-pick", ".j-pills", "#jPick"].map(function (s) { return document.querySelector(s); }).filter(Boolean);
+  function waCovers() {
+    var b = waBtn.getBoundingClientRect();
+    return waGuard.some(function (el) { var a = el.getBoundingClientRect(); return a.width && a.right > b.left - 8 && a.left < b.right + 8 && a.bottom > b.top - 8 && a.top < b.bottom + 8; });
   }
   addEventListener("scroll", onScroll, { passive: true });
 
