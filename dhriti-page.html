@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta property="og:title" content="Dhriti Sadhana · 21-Day Live Online Hatha Yoga">
-<meta property="og:description" content="Classical Hatha Yoga structured by Sadhguru. 21 days from new moon to full moon, a new batch every lunar month. Five daily batches from 3:30 am IST. ₹999. Shudda Hathayoga.">
+<meta property="og:description" content="Classical Hatha Yoga structured by Sadhguru. 21 days from new moon to full moon, a new batch every lunar month. Five daily batches from 3:30 am IST. <span class="dp">₹1,999</span>. Shudda Hathayoga.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#04211C">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2304211C'/%3E%3Cpath fill='%23F2A65A' d='M12 4c2 3 3 5.5 3 8.2 0 2.6-1.3 4.6-3 5.8-1.7-1.2-3-3.2-3-5.8C9 9.5 10 7 12 4z'/%3E%3C/svg%3E">
@@ -24,8 +24,15 @@ document.addEventListener("click",function(e){if(window.__dhritiReady)return;var
 </style>
 </head>
 <body>
+<script>/* Dhriti price: early bird ₹1,999 until 31 Dec 2026 23:59 IST, then ₹2,999. Must match the Wix backend razorpayOrder amount. */
+var DP_EARLY = Date.now() < Date.parse("2027-01-01T00:00:00+05:30");
+var DP = DP_EARLY ? "₹1,999" : "₹2,999", DP_PAISE = DP_EARLY ? 199900 : 299900;
+document.addEventListener("DOMContentLoaded", function () { if (DP_EARLY) return;
+  document.querySelectorAll(".dp").forEach(function (e) { e.textContent = "₹2,999"; });
+  document.querySelectorAll('[data-count="1999"]').forEach(function (e) { e.setAttribute("data-count", "2999"); });
+});</script>
 <title>Dhriti 21-Day Hatha Yoga</title>
-<meta name="description" content="Dhriti Sadhana: a 21-day live online Classical Hatha Yoga program by Shudda Hathayoga. A new batch every lunar month, from Amavasya to Purnima. Five daily batches. ₹999.">
+<meta name="description" content="Dhriti Sadhana: a 21-day live online Classical Hatha Yoga program by Shudda Hathayoga. A new batch every lunar month, from Amavasya to Purnima. Five daily batches. <span class="dp">₹1,999</span>.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Questrial&family=Tiro+Devanagari+Sanskrit&display=swap">
@@ -1533,7 +1540,7 @@ document.addEventListener("DOMContentLoaded",function(){
       <h1 class="j-mega">Dhriti.</h1>
       <p class="j-tag">Classical Hatha Yoga, structured by Sadhguru</p>
       <p class="j-sub">21 days, live, with certified Sadhguru Gurukulam teachers.</p>
-      <div class="j-ctas"><a class="cta j-cta" id="jHeroCta" data-go="times" href="#times">Register now <b>₹999</b></a></div>
+      <div class="j-ctas"><a class="cta j-cta" id="jHeroCta" data-go="times" href="#times">Register now <b><span class="dp">₹1,999</span></b></a></div>
       <div class="hero-times" aria-label="Five daily batches, IST">
           <div class="hero-times__top"><span class="hero-times__l" data-nozone>5 daily batches &middot; 90 min each</span><label class="tzmini"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="sr-only">Show times for</span><select id="tz2" aria-label="Show batch times for"></select></label></div>
           <ul class="hero-pick" role="radiogroup" aria-label="Choose a batch time"><li class="on" role="radio" tabindex="0" aria-checked="true">3:30 <i>am</i></li><li role="radio" tabindex="-1" aria-checked="false">6:00 <i>am</i></li><li role="radio" tabindex="-1" aria-checked="false">8:00 <i>am</i></li><li role="radio" tabindex="-1" aria-checked="false">4:00 <i>pm</i></li><li role="radio" tabindex="-1" aria-checked="false">6:00 <i>pm</i></li></ul>
@@ -1566,7 +1573,7 @@ document.addEventListener("DOMContentLoaded",function(){
         <li class="jn jn--21"><b data-count="21">21</b><span>days, live</span><div class="jn__g jn__moons" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></li>
         <li class="jn jn--90"><div class="jn__ringwrap"><svg class="jn__ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" class="jn__track"/><circle cx="60" cy="60" r="54" class="jn__arc" pathLength="100"/></svg><b data-count="90">90</b></div><span>minutes a day</span></li>
         <li class="jn jn--5"><b data-count="5">5</b><span>timings to choose from</span><div class="jn__g jn__icons" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M15.5 3.5a8 8 0 1 0 5 13.6A7 7 0 0 1 15.5 3.5z" fill="currentColor"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 17a6 6 0 0 1 12 0"/><path d="M2 20h20"/><path d="M12 3v4"/></svg></i><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="currentColor"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="15" cy="10" r="3.6" fill="currentColor" stroke="none"/><path d="M3 16h18"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 17a6 6 0 0 1 12 0"/><path d="M2 20h20"/><path d="M12 8V4"/></svg></i></div></li>
-        <li class="jn jn--999"><b data-count="999" data-prefix="₹" class="jn__shine">₹999</b><span>for everything</span></li>
+        <li class="jn jn--price"><b data-count="1999" data-prefix="₹" class="jn__shine"><span class="dp">₹1,999</span></b><span>for everything</span></li>
       </ul>
     </div>
   </section>
@@ -1694,7 +1701,7 @@ document.addEventListener("DOMContentLoaded",function(){
   <section class="j-offer" id="register" data-sc-act="pin" data-sc-span="1.6">
     <div data-sc-stage class="j-offer__stage">
     <div class="wrap j-offer__grid">
-      <div class="j-ring"><canvas class="gl" id="malaring" aria-hidden="true"></canvas><div class="j-ring__c"><h2 class="j-price">₹999.</h2><p class="j-moonday"><span id="jMoonTxt">Amavasya · Day 1</span></p></div></div>
+      <div class="j-ring"><canvas class="gl" id="malaring" aria-hidden="true"></canvas><div class="j-ring__c"><h2 class="j-price"><span class="dp">₹1,999</span>.</h2><p class="j-moonday"><span id="jMoonTxt">Amavasya · Day 1</span></p></div></div>
       <div class="j-offer__txt">
       <p class="j-eyebrow" data-b="cohort">The December batch</p>
       <p class="j-h2 j-offer__h">From new moon<br>to full moon.</p>
@@ -1714,7 +1721,7 @@ document.addEventListener("DOMContentLoaded",function(){
         <li>Posture corrections and Q&amp;A support</li>
         <li>Sadhana Support, with you through all 21 days</li>
       </ul>
-      <a class="cta j-cta j-cta--xl" data-cta href="#register">Register now <b>₹999</b></a>
+      <a class="cta j-cta j-cta--xl" data-cta href="#register">Register now <b><span class="dp">₹1,999</span></b></a>
       <p class="j-small">Pay by UPI, card, netbanking or wallet. Secured by Razorpay.</p>
       </div>
     </div>
@@ -1725,7 +1732,7 @@ document.addEventListener("DOMContentLoaded",function(){
   <section class="faq light j-faq" id="faq" aria-labelledby="faq-h">
     <div class="wrap j-faq__in">
       <div class="j-center"><p class="j-eyebrow">Questions</p><h2 class="j-h2" id="faq-h">Answered.</h2></div>
-      <div class="faq__list faq__topics"><div class="faq__col"><h3><span>01</span>About Dhriti</h3><details class="faq__q"><summary>Is this online? Where is the centre?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>Yes, the program is fully online. Classes are held live on Zoom, so you can join comfortably from your home.</p></div></details><details class="faq__q"><summary>New to yoga, or done Isha programs before?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>You are most welcome either way. If you are new, every practice is taught live, step by step, with gentle corrections towards the ideal posture. If you have practised before, this is a lovely way to bring your sadhana back.</p></div></details><details class="faq__q"><summary>What will I learn in the 21 days?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><ul><li>Simple yet powerful Isha Hatha Yoga practices</li><li>Guided meditations for peace, health and wellbeing</li><li>A simple Kriya Yoga practice</li><li>The yogic perspective on food, with tips suggested by Sadhguru</li><li>Daily guided sadhana, with Q&amp;A support for your doubts</li></ul></div></details><details class="faq__q"><summary>What language is it in?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>The sessions are in English. Our teachers keep it simple and clear, so it is easy to follow even if English is not your first language.</p></div></details><details class="faq__q"><summary>Who are you, and who are the teachers?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>We are Shudda Hathayoga. We have been teaching Classical Hatha Yoga since 2017, with centres in Hyderabad, Nellore, Chittoor, Hosur and Kochi. All our teachers are certified by Sadhguru Gurukulam, Isha Foundation.</p></div></details></div><div class="faq__col"><h3><span>02</span>Practice &amp; attendance</h3><details class="faq__q"><summary>Will you teach Surya Kriya, Yogasanas or Angamardana?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>Thank you for asking. As per Sadhguru's guidance, these practices are taught only in person, so they are not part of this online program.</p><p>In Dhriti, you will learn the practices that are right to learn online: Yoga Namaskar, Kriya Yoga, guided meditations and daily sadhana.</p><p>If you have already learnt them at the ashram, you are welcome to a one-on-one Zoom session with our teacher to clear any doubts. To learn them in person, please see our <a href="https://www.shuddahathayoga.com/personal-classes" target="_top">personal classes</a>.</p></div></details><details class="faq__q"><summary>When does it start? Can I switch batches?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>The batch begins on <b data-b="begins">Wednesday, 9 December 2026</b> and runs for 21 days. There are five batches a day, 90 minutes each: 3:30 am, 6:00 am, 8:00 am, 4:00 pm and 6:00 pm IST.</p><p>Yes, you are welcome to join any batch on any day. We do gently suggest staying with one batch, as practising at the same time every day brings a natural rhythm to your system.</p></div></details><details class="faq__q"><summary>What if I miss a day, or can only start late?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>We kindly request you to attend every session, as daily practice is what helps it truly settle in.</p><p>That said, we understand that life happens. If you miss a session or start a day late, our Sadhana Support team will send you the recording and help you catch up, so you don't miss anything.</p></div></details><details class="faq__q"><summary>Do I get a certificate?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>Dhriti is a sadhana program rather than a teacher training, so a teaching certificate is not provided. You will receive a certificate of participation, showing your attendance.</p></div></details><a class="faq__ask" href="https://wa.me/919391020729" target="_blank" rel="noopener"><span>Still have a question?<small>WhatsApp us on 9391020729</small></span><i aria-hidden="true">&rarr;</i></a></div><div class="faq__col"><h3><span>03</span>Joining &amp; payment</h3><details class="faq__q"><summary>Can I join from outside India, or sign up family abroad?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>Yes, of course. Please choose your country under "Show times for" to see the batch timings in your local time. You can pay the ₹999 fee with any international Visa or Mastercard, and your bank will convert it for you.</p><p>You are also welcome to register on behalf of family members living abroad.</p></div></details><details class="faq__q"><summary>I've paid. What happens now?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>Thank you for registering. Your place is confirmed on screen as soon as the payment goes through. Right away, we email you your batch, start date and Zoom link (please check your spam folder too). For any help, WhatsApp us on +91 93910 20729, and our Sadhana Support team will be with you through all 21 days.</p><p>Kindly reply "Yes, I'll attend" to that email to confirm, and we look forward to seeing you in class.</p></div></details><details class="faq__q"><summary>How much does it cost, and how do I pay?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>The fee is <b>₹999</b> for all 21 days. You can pay securely through Razorpay by UPI (Google Pay, PhonePe, Paytm), debit or credit card, netbanking or wallet.</p></div></details><details class="faq__q"><summary>I have a health condition. Can I still join?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>Yes, you are welcome to join. Please mention your health condition in the registration form, so your teacher can adapt the practices safely for you.</p><p>If you are unsure, please feel free to WhatsApp us before registering. We will be happy to guide you.</p></div></details><details class="faq__q"><summary>My payment failed but money was deducted.<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>We are sorry for the trouble. If money was deducted but the payment did not complete, it will be refunded to your account automatically, usually within 5 to 7 days.</p><p>For any help, please call or WhatsApp us on <b>9391020729</b>. We will be glad to assist you.</p></div></details></div></div>
+      <div class="faq__list faq__topics"><div class="faq__col"><h3><span>01</span>About Dhriti</h3><details class="faq__q"><summary>Is this online? Where is the centre?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>Yes, the program is fully online. Classes are held live on Zoom, so you can join comfortably from your home.</p></div></details><details class="faq__q"><summary>New to yoga, or done Isha programs before?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>You are most welcome either way. If you are new, every practice is taught live, step by step, with gentle corrections towards the ideal posture. If you have practised before, this is a lovely way to bring your sadhana back.</p></div></details><details class="faq__q"><summary>What will I learn in the 21 days?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><ul><li>Simple yet powerful Isha Hatha Yoga practices</li><li>Guided meditations for peace, health and wellbeing</li><li>A simple Kriya Yoga practice</li><li>The yogic perspective on food, with tips suggested by Sadhguru</li><li>Daily guided sadhana, with Q&amp;A support for your doubts</li></ul></div></details><details class="faq__q"><summary>What language is it in?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>The sessions are in English. Our teachers keep it simple and clear, so it is easy to follow even if English is not your first language.</p></div></details><details class="faq__q"><summary>Who are you, and who are the teachers?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>We are Shudda Hathayoga. We have been teaching Classical Hatha Yoga since 2017, with centres in Hyderabad, Nellore, Chittoor, Hosur and Kochi. All our teachers are certified by Sadhguru Gurukulam, Isha Foundation.</p></div></details></div><div class="faq__col"><h3><span>02</span>Practice &amp; attendance</h3><details class="faq__q"><summary>Will you teach Surya Kriya, Yogasanas or Angamardana?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>Thank you for asking. As per Sadhguru's guidance, these practices are taught only in person, so they are not part of this online program.</p><p>In Dhriti, you will learn the practices that are right to learn online: Yoga Namaskar, Kriya Yoga, guided meditations and daily sadhana.</p><p>If you have already learnt them at the ashram, you are welcome to a one-on-one Zoom session with our teacher to clear any doubts. To learn them in person, please see our <a href="https://www.shuddahathayoga.com/personal-classes" target="_top">personal classes</a>.</p></div></details><details class="faq__q"><summary>When does it start? Can I switch batches?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>The batch begins on <b data-b="begins">Wednesday, 9 December 2026</b> and runs for 21 days. There are five batches a day, 90 minutes each: 3:30 am, 6:00 am, 8:00 am, 4:00 pm and 6:00 pm IST.</p><p>Yes, you are welcome to join any batch on any day. We do gently suggest staying with one batch, as practising at the same time every day brings a natural rhythm to your system.</p></div></details><details class="faq__q"><summary>What if I miss a day, or can only start late?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>We kindly request you to attend every session, as daily practice is what helps it truly settle in.</p><p>That said, we understand that life happens. If you miss a session or start a day late, our Sadhana Support team will send you the recording and help you catch up, so you don't miss anything.</p></div></details><details class="faq__q"><summary>Do I get a certificate?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>Dhriti is a sadhana program rather than a teacher training, so a teaching certificate is not provided. You will receive a certificate of participation, showing your attendance.</p></div></details><a class="faq__ask" href="https://wa.me/919391020729" target="_blank" rel="noopener"><span>Still have a question?<small>WhatsApp us on 9391020729</small></span><i aria-hidden="true">&rarr;</i></a></div><div class="faq__col"><h3><span>03</span>Joining &amp; payment</h3><details class="faq__q"><summary>Can I join from outside India, or sign up family abroad?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>Yes, of course. Please choose your country under "Show times for" to see the batch timings in your local time. You can pay the fee with any international Visa or Mastercard, and your bank will convert it for you.</p><p>You are also welcome to register on behalf of family members living abroad.</p></div></details><details class="faq__q"><summary>I've paid. What happens now?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>Thank you for registering. Your place is confirmed on screen as soon as the payment goes through. Right away, we email you your batch, start date and Zoom link (please check your spam folder too). For any help, WhatsApp us on +91 93910 20729, and our Sadhana Support team will be with you through all 21 days.</p><p>Kindly reply "Yes, I'll attend" to that email to confirm, and we look forward to seeing you in class.</p></div></details><details class="faq__q"><summary>How much does it cost, and how do I pay?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>The fee is <b>₹2,999</b> for all 21 days. <b>Early bird: ₹1,999</b> if you register by 31 December. You can pay securely through Razorpay by UPI (Google Pay, PhonePe, Paytm), debit or credit card, netbanking or wallet.</p></div></details><details class="faq__q"><summary>I have a health condition. Can I still join?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>Yes, you are welcome to join. Please mention your health condition in the registration form, so your teacher can adapt the practices safely for you.</p><p>If you are unsure, please feel free to WhatsApp us before registering. We will be happy to guide you.</p></div></details><details class="faq__q"><summary>My payment failed but money was deducted.<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>We are sorry for the trouble. If money was deducted but the payment did not complete, it will be refunded to your account automatically, usually within 5 to 7 days.</p><p>For any help, please call or WhatsApp us on <b>9391020729</b>. We will be glad to assist you.</p></div></details></div></div>
       <p class="j-small j-center">Anything else? <a href="https://wa.me/919391020729" target="_blank" rel="noopener">WhatsApp us on 9391020729</a></p>
     </div>
   </section>
@@ -1734,7 +1741,7 @@ document.addEventListener("DOMContentLoaded",function(){
 </main>
 
 <!-- sticky register bar -->
-<div class="j-bar" id="jbar" aria-hidden="true"><div class="j-bar__in"><span class="j-bar__t"><b>Dhriti</b><span data-b="pill">Begins 9 December &middot; Amavasya</span></span><a class="cta j-cta" data-go="times" href="#times" tabindex="-1">Register <b>₹999</b></a></div></div>
+<div class="j-bar" id="jbar" aria-hidden="true"><div class="j-bar__in"><span class="j-bar__t"><b>Dhriti</b><span data-b="pill">Begins 9 December &middot; Amavasya</span></span><a class="cta j-cta" data-go="times" href="#times" tabindex="-1">Register <b><span class="dp">₹1,999</span></b></a></div></div>
 
 
 
@@ -1744,7 +1751,7 @@ document.addEventListener("DOMContentLoaded",function(){
       <p class="label" data-b="formlabel">Dhriti &middot; Online Sadhana Program &middot; 9 to 29 December 2026</p>
       <h2 id="reg-h">Registration</h2>
       <p>Namaskaram. Welcome to the Dhriti Online Sadhana Program registration. Dhriti means fortitude: the capacity to hold on to something.</p>
-      <ol class="steps" aria-label="Steps"><li class="on">Your details</li><li>Checkout &middot; ₹999</li></ol>
+      <ol class="steps" aria-label="Steps"><li class="on">Your details</li><li>Checkout &middot; <span class="dp">₹1,999</span></li></ol>
       <button type="button" class="reg__x" id="regClose" aria-label="Close">&times;</button>
     </div>
     <div class="reg__body">
@@ -1815,12 +1822,12 @@ document.addEventListener("DOMContentLoaded",function(){
       <div class="reg__note">
         <p><b>Guidelines</b></p>
         <ul><li>Prior experience of yoga is not needed.</li><li>Attendance in all sessions is mandatory.</li></ul>
-        <p><b>Program fee:</b> 21 days, ₹999. After submitting, you pay right here by UPI, card or netbanking, secured by Razorpay. Our team will help if you face any difficulty with payment.</p>
+        <p><b>Program fee:</b> 21 days, <span class="dp">₹1,999</span>. After submitting, you pay right here by UPI, card or netbanking, secured by Razorpay. Our team will help if you face any difficulty with payment.</p>
       </div>
       <p class="err" id="regErr" hidden></p>
       <div class="reg__foot">
         <small><span class="req">*</span> Required. Your details go only to Shudda Hathayoga.</small>
-        <button type="submit" class="cta" id="regSubmit">Continue to payment <b>₹999</b></button>
+        <button type="submit" class="cta" id="regSubmit">Continue to payment <b><span class="dp">₹1,999</span></b></button>
       </div>
     </div>
   </form>
@@ -1830,11 +1837,11 @@ document.addEventListener("DOMContentLoaded",function(){
       <p class="label" data-b="formlabel">Dhriti &middot; Online Sadhana Program</p>
       <h2>Checkout</h2>
       <p>Your details are saved. Complete the payment here to confirm your place.</p>
-      <ol class="steps" aria-label="Steps"><li>Your details</li><li class="on">Checkout &middot; ₹999</li></ol>
+      <ol class="steps" aria-label="Steps"><li>Your details</li><li class="on">Checkout &middot; <span class="dp">₹1,999</span></li></ol>
       <button type="button" class="reg__x" id="payClose" aria-label="Close">&times;</button>
     </div>
     <div class="pay__body" id="payMain">
-      <div class="pay__sum"><small>Dhriti 21-day sadhana</small><b id="paySumName">Namaskaram</b><span id="paySumBatch"></span><span class="pay__amt">₹999</span></div>
+      <div class="pay__sum"><small>Dhriti 21-day sadhana</small><b id="paySumName">Namaskaram</b><span id="paySumBatch"></span><span class="pay__amt"><span class="dp">₹1,999</span></span></div>
       <div class="pay__tabs" role="tablist" aria-label="Payment method">
         <button type="button" role="tab" aria-selected="true" aria-controls="pm-upi" id="pt-upi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>UPI</button>
         <button type="button" role="tab" aria-selected="false" aria-controls="pm-card" id="pt-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6 15h4"/></svg>Card</button>
@@ -1843,7 +1850,7 @@ document.addEventListener("DOMContentLoaded",function(){
       </div>
 
       <div class="pay__pane" id="pm-upi" role="tabpanel" aria-labelledby="pt-upi">
-        <p class="pay__lead" data-mob>Choose your UPI app. It opens on your phone with ₹999 filled in. Approve with your PIN and come back here.</p>
+        <p class="pay__lead" data-mob>Choose your UPI app. It opens on your phone with <span class="dp">₹1,999</span> filled in. Approve with your PIN and come back here.</p>
         <div class="apps" data-mob>
           <button type="button" class="app" data-app="Google Pay" data-code="gpay" aria-pressed="true"><i style="background:linear-gradient(135deg,#4285F4,#34A853)">G</i>Google Pay</button>
           <button type="button" class="app" data-app="PhonePe" data-code="phonepe" aria-pressed="false"><i style="background:#5F259F">Pe</i>PhonePe</button>
@@ -1851,8 +1858,8 @@ document.addEventListener("DOMContentLoaded",function(){
           <button type="button" class="app" data-app="your UPI app" data-code="any" aria-pressed="false"><i style="background:#2A3B36;color:#F2A65A">UPI</i>Other app</button>
         </div>
         <div class="qr" data-desk>
-          <div class="qr__box" id="qrBox"><img id="qrImg" alt="UPI QR code for ₹999" hidden style="position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain;background:#FFF6EF;border-radius:10px"><svg viewBox="0 0 25 25" aria-hidden="true" shape-rendering="crispEdges"><path fill="#04211C" d="M0 0h1v1h-1zM0 1h1v1h-1zM0 2h1v1h-1zM0 3h1v1h-1zM0 4h1v1h-1zM0 5h1v1h-1zM0 6h1v1h-1zM0 8h1v1h-1zM0 9h1v1h-1zM0 11h1v1h-1zM0 13h1v1h-1zM0 14h1v1h-1zM0 16h1v1h-1zM0 18h1v1h-1zM0 19h1v1h-1zM0 20h1v1h-1zM0 21h1v1h-1zM0 22h1v1h-1zM0 23h1v1h-1zM0 24h1v1h-1zM1 0h1v1h-1zM1 6h1v1h-1zM1 8h1v1h-1zM1 9h1v1h-1zM1 10h1v1h-1zM1 11h1v1h-1zM1 13h1v1h-1zM1 14h1v1h-1zM1 18h1v1h-1zM1 24h1v1h-1zM2 0h1v1h-1zM2 2h1v1h-1zM2 3h1v1h-1zM2 4h1v1h-1zM2 6h1v1h-1zM2 9h1v1h-1zM2 11h1v1h-1zM2 13h1v1h-1zM2 14h1v1h-1zM2 15h1v1h-1zM2 16h1v1h-1zM2 18h1v1h-1zM2 20h1v1h-1zM2 21h1v1h-1zM2 22h1v1h-1zM2 24h1v1h-1zM3 0h1v1h-1zM3 2h1v1h-1zM3 3h1v1h-1zM3 4h1v1h-1zM3 6h1v1h-1zM3 9h1v1h-1zM3 12h1v1h-1zM3 14h1v1h-1zM3 15h1v1h-1zM3 16h1v1h-1zM3 18h1v1h-1zM3 20h1v1h-1zM3 21h1v1h-1zM3 22h1v1h-1zM3 24h1v1h-1zM4 0h1v1h-1zM4 2h1v1h-1zM4 3h1v1h-1zM4 4h1v1h-1zM4 6h1v1h-1zM4 9h1v1h-1zM4 10h1v1h-1zM4 12h1v1h-1zM4 13h1v1h-1zM4 16h1v1h-1zM4 18h1v1h-1zM4 20h1v1h-1zM4 21h1v1h-1zM4 22h1v1h-1zM4 24h1v1h-1zM5 0h1v1h-1zM5 6h1v1h-1zM5 12h1v1h-1zM5 14h1v1h-1zM5 15h1v1h-1zM5 18h1v1h-1zM5 24h1v1h-1zM6 0h1v1h-1zM6 1h1v1h-1zM6 2h1v1h-1zM6 3h1v1h-1zM6 4h1v1h-1zM6 5h1v1h-1zM6 6h1v1h-1zM6 8h1v1h-1zM6 10h1v1h-1zM6 15h1v1h-1zM6 18h1v1h-1zM6 19h1v1h-1zM6 20h1v1h-1zM6 21h1v1h-1zM6 22h1v1h-1zM6 23h1v1h-1zM6 24h1v1h-1zM7 10h1v1h-1zM7 13h1v1h-1zM7 15h1v1h-1zM8 3h1v1h-1zM8 4h1v1h-1zM8 6h1v1h-1zM8 7h1v1h-1zM8 8h1v1h-1zM8 9h1v1h-1zM8 10h1v1h-1zM8 12h1v1h-1zM8 13h1v1h-1zM8 14h1v1h-1zM8 16h1v1h-1zM8 17h1v1h-1zM8 22h1v1h-1zM8 23h1v1h-1zM8 24h1v1h-1zM9 2h1v1h-1zM9 3h1v1h-1zM9 4h1v1h-1zM9 5h1v1h-1zM9 8h1v1h-1zM9 16h1v1h-1zM9 17h1v1h-1zM9 18h1v1h-1zM10 0h1v1h-1zM10 5h1v1h-1zM10 6h1v1h-1zM10 7h1v1h-1zM10 16h1v1h-1zM10 17h1v1h-1zM10 18h1v1h-1zM10 19h1v1h-1zM10 20h1v1h-1zM10 21h1v1h-1zM10 22h1v1h-1zM10 23h1v1h-1zM10 24h1v1h-1zM11 0h1v1h-1zM11 1h1v1h-1zM11 4h1v1h-1zM11 5h1v1h-1zM11 6h1v1h-1zM11 7h1v1h-1zM11 8h1v1h-1zM11 18h1v1h-1zM11 20h1v1h-1zM11 21h1v1h-1zM11 22h1v1h-1zM11 23h1v1h-1zM12 0h1v1h-1zM12 1h1v1h-1zM12 4h1v1h-1zM12 6h1v1h-1zM12 18h1v1h-1zM12 19h1v1h-1zM12 20h1v1h-1zM12 24h1v1h-1zM13 0h1v1h-1zM13 7h1v1h-1zM13 16h1v1h-1zM13 17h1v1h-1zM13 18h1v1h-1zM13 19h1v1h-1zM13 20h1v1h-1zM13 23h1v1h-1zM14 2h1v1h-1zM14 3h1v1h-1zM14 4h1v1h-1zM14 5h1v1h-1zM14 6h1v1h-1zM14 17h1v1h-1zM14 20h1v1h-1zM15 0h1v1h-1zM15 1h1v1h-1zM15 3h1v1h-1zM15 6h1v1h-1zM15 7h1v1h-1zM15 17h1v1h-1zM15 18h1v1h-1zM15 19h1v1h-1zM15 22h1v1h-1zM16 1h1v1h-1zM16 3h1v1h-1zM16 4h1v1h-1zM16 9h1v1h-1zM16 12h1v1h-1zM16 13h1v1h-1zM16 14h1v1h-1zM16 15h1v1h-1zM16 17h1v1h-1zM16 18h1v1h-1zM16 19h1v1h-1zM16 21h1v1h-1zM16 22h1v1h-1zM17 8h1v1h-1zM17 13h1v1h-1zM17 14h1v1h-1zM17 15h1v1h-1zM17 16h1v1h-1zM17 18h1v1h-1zM17 19h1v1h-1zM17 22h1v1h-1zM18 0h1v1h-1zM18 1h1v1h-1zM18 2h1v1h-1zM18 3h1v1h-1zM18 4h1v1h-1zM18 5h1v1h-1zM18 6h1v1h-1zM18 9h1v1h-1zM18 11h1v1h-1zM18 12h1v1h-1zM18 18h1v1h-1zM18 23h1v1h-1zM19 0h1v1h-1zM19 6h1v1h-1zM19 8h1v1h-1zM19 13h1v1h-1zM19 17h1v1h-1zM19 18h1v1h-1zM19 19h1v1h-1zM19 20h1v1h-1zM19 21h1v1h-1zM19 22h1v1h-1zM20 0h1v1h-1zM20 2h1v1h-1zM20 3h1v1h-1zM20 4h1v1h-1zM20 6h1v1h-1zM20 9h1v1h-1zM20 12h1v1h-1zM20 15h1v1h-1zM20 17h1v1h-1zM20 21h1v1h-1zM20 22h1v1h-1zM20 24h1v1h-1zM21 0h1v1h-1zM21 2h1v1h-1zM21 3h1v1h-1zM21 4h1v1h-1zM21 6h1v1h-1zM21 8h1v1h-1zM21 9h1v1h-1zM21 11h1v1h-1zM21 13h1v1h-1zM21 14h1v1h-1zM21 15h1v1h-1zM21 18h1v1h-1zM21 22h1v1h-1zM21 23h1v1h-1zM21 24h1v1h-1zM22 0h1v1h-1zM22 2h1v1h-1zM22 3h1v1h-1zM22 4h1v1h-1zM22 6h1v1h-1zM22 9h1v1h-1zM22 10h1v1h-1zM22 11h1v1h-1zM22 14h1v1h-1zM22 15h1v1h-1zM22 19h1v1h-1zM22 20h1v1h-1zM22 22h1v1h-1zM22 23h1v1h-1zM23 0h1v1h-1zM23 6h1v1h-1zM23 10h1v1h-1zM23 12h1v1h-1zM23 14h1v1h-1zM23 15h1v1h-1zM23 18h1v1h-1zM23 19h1v1h-1zM23 21h1v1h-1zM23 22h1v1h-1zM23 23h1v1h-1zM23 24h1v1h-1zM24 0h1v1h-1zM24 1h1v1h-1zM24 2h1v1h-1zM24 3h1v1h-1zM24 4h1v1h-1zM24 5h1v1h-1zM24 6h1v1h-1zM24 8h1v1h-1zM24 9h1v1h-1zM24 10h1v1h-1zM24 12h1v1h-1zM24 14h1v1h-1zM24 15h1v1h-1zM24 16h1v1h-1zM24 17h1v1h-1zM24 18h1v1h-1zM24 21h1v1h-1zM24 22h1v1h-1zM24 24h1v1h-1z"/></svg><em>❁</em></div>
-          <p><b>Scan with any UPI app</b>Open Google Pay, PhonePe, Paytm or your bank app, scan this code and approve ₹999.<span class="qr__t" style="display:block">Code valid for <span id="qrT">10:00</span></span></p>
+          <div class="qr__box" id="qrBox"><img id="qrImg" alt="UPI QR code for the Dhriti fee" hidden style="position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain;background:#FFF6EF;border-radius:10px"><svg viewBox="0 0 25 25" aria-hidden="true" shape-rendering="crispEdges"><path fill="#04211C" d="M0 0h1v1h-1zM0 1h1v1h-1zM0 2h1v1h-1zM0 3h1v1h-1zM0 4h1v1h-1zM0 5h1v1h-1zM0 6h1v1h-1zM0 8h1v1h-1zM0 9h1v1h-1zM0 11h1v1h-1zM0 13h1v1h-1zM0 14h1v1h-1zM0 16h1v1h-1zM0 18h1v1h-1zM0 19h1v1h-1zM0 20h1v1h-1zM0 21h1v1h-1zM0 22h1v1h-1zM0 23h1v1h-1zM0 24h1v1h-1zM1 0h1v1h-1zM1 6h1v1h-1zM1 8h1v1h-1zM1 9h1v1h-1zM1 10h1v1h-1zM1 11h1v1h-1zM1 13h1v1h-1zM1 14h1v1h-1zM1 18h1v1h-1zM1 24h1v1h-1zM2 0h1v1h-1zM2 2h1v1h-1zM2 3h1v1h-1zM2 4h1v1h-1zM2 6h1v1h-1zM2 9h1v1h-1zM2 11h1v1h-1zM2 13h1v1h-1zM2 14h1v1h-1zM2 15h1v1h-1zM2 16h1v1h-1zM2 18h1v1h-1zM2 20h1v1h-1zM2 21h1v1h-1zM2 22h1v1h-1zM2 24h1v1h-1zM3 0h1v1h-1zM3 2h1v1h-1zM3 3h1v1h-1zM3 4h1v1h-1zM3 6h1v1h-1zM3 9h1v1h-1zM3 12h1v1h-1zM3 14h1v1h-1zM3 15h1v1h-1zM3 16h1v1h-1zM3 18h1v1h-1zM3 20h1v1h-1zM3 21h1v1h-1zM3 22h1v1h-1zM3 24h1v1h-1zM4 0h1v1h-1zM4 2h1v1h-1zM4 3h1v1h-1zM4 4h1v1h-1zM4 6h1v1h-1zM4 9h1v1h-1zM4 10h1v1h-1zM4 12h1v1h-1zM4 13h1v1h-1zM4 16h1v1h-1zM4 18h1v1h-1zM4 20h1v1h-1zM4 21h1v1h-1zM4 22h1v1h-1zM4 24h1v1h-1zM5 0h1v1h-1zM5 6h1v1h-1zM5 12h1v1h-1zM5 14h1v1h-1zM5 15h1v1h-1zM5 18h1v1h-1zM5 24h1v1h-1zM6 0h1v1h-1zM6 1h1v1h-1zM6 2h1v1h-1zM6 3h1v1h-1zM6 4h1v1h-1zM6 5h1v1h-1zM6 6h1v1h-1zM6 8h1v1h-1zM6 10h1v1h-1zM6 15h1v1h-1zM6 18h1v1h-1zM6 19h1v1h-1zM6 20h1v1h-1zM6 21h1v1h-1zM6 22h1v1h-1zM6 23h1v1h-1zM6 24h1v1h-1zM7 10h1v1h-1zM7 13h1v1h-1zM7 15h1v1h-1zM8 3h1v1h-1zM8 4h1v1h-1zM8 6h1v1h-1zM8 7h1v1h-1zM8 8h1v1h-1zM8 9h1v1h-1zM8 10h1v1h-1zM8 12h1v1h-1zM8 13h1v1h-1zM8 14h1v1h-1zM8 16h1v1h-1zM8 17h1v1h-1zM8 22h1v1h-1zM8 23h1v1h-1zM8 24h1v1h-1zM9 2h1v1h-1zM9 3h1v1h-1zM9 4h1v1h-1zM9 5h1v1h-1zM9 8h1v1h-1zM9 16h1v1h-1zM9 17h1v1h-1zM9 18h1v1h-1zM10 0h1v1h-1zM10 5h1v1h-1zM10 6h1v1h-1zM10 7h1v1h-1zM10 16h1v1h-1zM10 17h1v1h-1zM10 18h1v1h-1zM10 19h1v1h-1zM10 20h1v1h-1zM10 21h1v1h-1zM10 22h1v1h-1zM10 23h1v1h-1zM10 24h1v1h-1zM11 0h1v1h-1zM11 1h1v1h-1zM11 4h1v1h-1zM11 5h1v1h-1zM11 6h1v1h-1zM11 7h1v1h-1zM11 8h1v1h-1zM11 18h1v1h-1zM11 20h1v1h-1zM11 21h1v1h-1zM11 22h1v1h-1zM11 23h1v1h-1zM12 0h1v1h-1zM12 1h1v1h-1zM12 4h1v1h-1zM12 6h1v1h-1zM12 18h1v1h-1zM12 19h1v1h-1zM12 20h1v1h-1zM12 24h1v1h-1zM13 0h1v1h-1zM13 7h1v1h-1zM13 16h1v1h-1zM13 17h1v1h-1zM13 18h1v1h-1zM13 19h1v1h-1zM13 20h1v1h-1zM13 23h1v1h-1zM14 2h1v1h-1zM14 3h1v1h-1zM14 4h1v1h-1zM14 5h1v1h-1zM14 6h1v1h-1zM14 17h1v1h-1zM14 20h1v1h-1zM15 0h1v1h-1zM15 1h1v1h-1zM15 3h1v1h-1zM15 6h1v1h-1zM15 7h1v1h-1zM15 17h1v1h-1zM15 18h1v1h-1zM15 19h1v1h-1zM15 22h1v1h-1zM16 1h1v1h-1zM16 3h1v1h-1zM16 4h1v1h-1zM16 9h1v1h-1zM16 12h1v1h-1zM16 13h1v1h-1zM16 14h1v1h-1zM16 15h1v1h-1zM16 17h1v1h-1zM16 18h1v1h-1zM16 19h1v1h-1zM16 21h1v1h-1zM16 22h1v1h-1zM17 8h1v1h-1zM17 13h1v1h-1zM17 14h1v1h-1zM17 15h1v1h-1zM17 16h1v1h-1zM17 18h1v1h-1zM17 19h1v1h-1zM17 22h1v1h-1zM18 0h1v1h-1zM18 1h1v1h-1zM18 2h1v1h-1zM18 3h1v1h-1zM18 4h1v1h-1zM18 5h1v1h-1zM18 6h1v1h-1zM18 9h1v1h-1zM18 11h1v1h-1zM18 12h1v1h-1zM18 18h1v1h-1zM18 23h1v1h-1zM19 0h1v1h-1zM19 6h1v1h-1zM19 8h1v1h-1zM19 13h1v1h-1zM19 17h1v1h-1zM19 18h1v1h-1zM19 19h1v1h-1zM19 20h1v1h-1zM19 21h1v1h-1zM19 22h1v1h-1zM20 0h1v1h-1zM20 2h1v1h-1zM20 3h1v1h-1zM20 4h1v1h-1zM20 6h1v1h-1zM20 9h1v1h-1zM20 12h1v1h-1zM20 15h1v1h-1zM20 17h1v1h-1zM20 21h1v1h-1zM20 22h1v1h-1zM20 24h1v1h-1zM21 0h1v1h-1zM21 2h1v1h-1zM21 3h1v1h-1zM21 4h1v1h-1zM21 6h1v1h-1zM21 8h1v1h-1zM21 9h1v1h-1zM21 11h1v1h-1zM21 13h1v1h-1zM21 14h1v1h-1zM21 15h1v1h-1zM21 18h1v1h-1zM21 22h1v1h-1zM21 23h1v1h-1zM21 24h1v1h-1zM22 0h1v1h-1zM22 2h1v1h-1zM22 3h1v1h-1zM22 4h1v1h-1zM22 6h1v1h-1zM22 9h1v1h-1zM22 10h1v1h-1zM22 11h1v1h-1zM22 14h1v1h-1zM22 15h1v1h-1zM22 19h1v1h-1zM22 20h1v1h-1zM22 22h1v1h-1zM22 23h1v1h-1zM23 0h1v1h-1zM23 6h1v1h-1zM23 10h1v1h-1zM23 12h1v1h-1zM23 14h1v1h-1zM23 15h1v1h-1zM23 18h1v1h-1zM23 19h1v1h-1zM23 21h1v1h-1zM23 22h1v1h-1zM23 23h1v1h-1zM23 24h1v1h-1zM24 0h1v1h-1zM24 1h1v1h-1zM24 2h1v1h-1zM24 3h1v1h-1zM24 4h1v1h-1zM24 5h1v1h-1zM24 6h1v1h-1zM24 8h1v1h-1zM24 9h1v1h-1zM24 10h1v1h-1zM24 12h1v1h-1zM24 14h1v1h-1zM24 15h1v1h-1zM24 16h1v1h-1zM24 17h1v1h-1zM24 18h1v1h-1zM24 21h1v1h-1zM24 22h1v1h-1zM24 24h1v1h-1z"/></svg><em>❁</em></div>
+          <p><b>Scan with any UPI app</b>Open Google Pay, PhonePe, Paytm or your bank app, scan this code and approve <span class="dp">₹1,999</span>.<span class="qr__t" style="display:block">Code valid for <span id="qrT">10:00</span></span></p>
         </div>
       </div>
 
@@ -1885,7 +1892,7 @@ document.addEventListener("DOMContentLoaded",function(){
         <p class="pay__lead">You'll confirm in your wallet on the next screen, then come back here.</p>
       </div>
 
-      <button type="button" class="cta pay__go" id="payGo">Pay ₹999 with Google Pay</button>
+      <button type="button" class="cta pay__go" id="payGo">Pay <span class="dp">₹1,999</span> with Google Pay</button>
       <p class="pay__demo" id="payDemo">Preview: nothing is charged. This shows how the new checkout will look and work.</p>
       <p class="pay__secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secured by Razorpay &middot; Your card and UPI details go straight to Razorpay</p>
       <button type="button" class="pay__back" id="payAlt" hidden>Having trouble? Pay in the Razorpay window instead</button>
@@ -1894,16 +1901,16 @@ document.addEventListener("DOMContentLoaded",function(){
     <div class="pay__wait" id="payWait" hidden>
       <span class="spin" aria-hidden="true"></span>
       <b id="payWaitH">Waiting for Google Pay</b>
-      <p id="payWaitP">Approve the ₹999 request in the app. Keep this page open.</p>
+      <p id="payWaitP">Approve the <span class="dp">₹1,999</span> request in the app. Keep this page open.</p>
       <button type="button" class="pay__back" id="payCancel">Cancel and choose another way</button>
     </div>
   </div>
   <div class="reg__done" id="regDone" hidden>
     <span class="om" aria-hidden="true">ॐ</span>
     <h2>Namaskaram, <span id="doneName">friend</span>.</h2>
-    <p id="doneMsg">Your details are saved. One last step: complete the ₹999 payment to confirm your place.</p>
+    <p id="doneMsg">Your details are saved. One last step: complete the <span class="dp">₹1,999</span> payment to confirm your place.</p>
     <dl class="sum" id="doneSum"></dl>
-    <a class="cta" id="payBtn" href="#" target="_blank" rel="noopener">Pay ₹999 now</a>
+    <a class="cta" id="payBtn" href="#" target="_blank" rel="noopener">Pay <span class="dp">₹1,999</span> now</a>
     <p id="payAuto" hidden></p>
     <p>Questions? Call or WhatsApp <span class="phone">9391020729</span></p>
     <button type="button" class="reg__x" id="doneClose" aria-label="Close" style="top:1rem;right:1rem">&times;</button>
@@ -3253,7 +3260,7 @@ document.addEventListener("DOMContentLoaded",function(){
 
 
   /* ---------- registration: posts to the Dhriti Google Form ---------- */
-  /* Payment: Razorpay popup on this page. The order (fixed at ₹999) is created by the
+  /* Payment: Razorpay popup on this page. The order (amount set by the Wix backend) is created by the
      Wix backend function below, which keeps the Razorpay secret in Wix Secrets Manager.
      If that endpoint is unreachable, people fall back to the Wix pay link. */
   var ORDER_URL = "https://www.shuddahathayoga.com/_functions/razorpayOrder";
@@ -3290,7 +3297,7 @@ document.addEventListener("DOMContentLoaded",function(){
     (preview || PAYMODE === "demo" || PAYMODE === "test" ? Promise.resolve() : fetch(FORM_URL, { method: "POST", mode: "no-cors", body: data })).then(function () {
       document.getElementById("doneName").textContent = name.value.trim().split(" ")[0] || "friend";
       var sum = document.getElementById("doneSum"); sum.textContent = "";
-      [["Batch", batches.map(function (b) { var lab = b.nextElementSibling; return lab.querySelector("b").textContent + " (" + lab.querySelector("small").textContent + ")"; }).join(", ")], ["WhatsApp", phone.value.trim()], ["Dates", BATCH.range], ["Fee", "₹999"]].forEach(function (r) {
+      [["Batch", batches.map(function (b) { var lab = b.nextElementSibling; return lab.querySelector("b").textContent + " (" + lab.querySelector("small").textContent + ")"; }).join(", ")], ["WhatsApp", phone.value.trim()], ["Dates", BATCH.range], ["Fee", "" + DP + ""]].forEach(function (r) {
         var dt = document.createElement("dt"), dd = document.createElement("dd"); dt.textContent = r[0]; dd.textContent = r[1]; sum.appendChild(dt); sum.appendChild(dd);
       });
       var rawPh = phone.value.trim(), digits = rawPh.replace(/\D/g, ""), intl = /^(\+|00)/.test(rawPh) && !/^(\+|00)91/.test(rawPh);
@@ -3300,7 +3307,7 @@ document.addEventListener("DOMContentLoaded",function(){
       return startPayment(person);
     }).catch(function () {
       err.textContent = "We could not send your registration. Please check your internet connection and try again, or WhatsApp us on 9391020729."; err.hidden = false;
-    }).then(function () { btn.disabled = false; btn.innerHTML = "Continue to payment <b>₹999</b>"; });
+    }).then(function () { btn.disabled = false; btn.innerHTML = "Continue to payment <b>" + DP + "</b>"; });
   });
 
   var lastPerson = null;
@@ -3317,11 +3324,11 @@ document.addEventListener("DOMContentLoaded",function(){
   [].forEach.call(payEl.querySelectorAll("[data-desk]"), function (x) { x.hidden = mobile; });
   var method = "upi", app = "Google Pay", bank = "SBI", qrTimer = null;
   function label() {
-    if (method === "upi") return mobile ? "Pay ₹999 with " + app : "I've paid · Check status";
-    if (method === "card") return "Pay ₹999 securely";
-    if (method === "wallet") return "Pay ₹999 with " + walletName;
-    if (method === "later") return "Pay ₹999 with " + laterName;
-    return "Pay ₹999 with " + bank;
+    if (method === "upi") return mobile ? "Pay " + DP + " with " + app : "I've paid · Check status";
+    if (method === "card") return "Pay " + DP + " securely";
+    if (method === "wallet") return "Pay " + DP + " with " + walletName;
+    if (method === "later") return "Pay " + DP + " with " + laterName;
+    return "Pay " + DP + " with " + bank;
   }
   function setLabel() { payGo.textContent = label(); }
   function startQr() {
@@ -3419,7 +3426,7 @@ document.addEventListener("DOMContentLoaded",function(){
   }
   /* desktop UPI: a real Razorpay QR shown inside the form; the page checks every few seconds */
   var QR_URL = ORDER_URL.replace("razorpayOrder", "razorpayQr"), QRS_URL = ORDER_URL.replace("razorpayOrder", "razorpayQrStatus");
-  var qr = null, qrPoll = null, qrBusy = false; function trackUp(id){ if (PAYMODE !== "live") return; try { if (window.parent !== window) window.parent.postMessage({ type: "dhriti-track", id: id || "", amount: 99900 }, "*"); } catch (e) {} }
+  var qr = null, qrPoll = null, qrBusy = false; function trackUp(id){ if (PAYMODE !== "live") return; try { if (window.parent !== window) window.parent.postMessage({ type: "dhriti-track", id: id || "", amount: DP_PAISE }, "*"); } catch (e) {} }
   function makeQr(person) {
     clearInterval(qrPoll); qr = null;
     var img = document.getElementById("qrImg"); img.hidden = true;
@@ -3442,7 +3449,7 @@ document.addEventListener("DOMContentLoaded",function(){
       .then(function (s) {
         qrBusy = false;
         if (s && s.paid) { clearInterval(qrPoll); clearInterval(qrTimer); payEl.hidden = true; trackUp(s.paymentId); showDone("paid", s.paymentId, PAYMODE === "test" ? "Test Mode payment: no real money moved." : ""); return; }
-        if (manual) { var e = document.getElementById("payDemo"); e.hidden = false; e.textContent = "We haven't received the payment yet. Scan the code and approve ₹999 in your UPI app; this page updates by itself."; }
+        if (manual) { var e = document.getElementById("payDemo"); e.hidden = false; e.textContent = "We haven't received the payment yet. Scan the code and approve " + DP + " in your UPI app; this page updates by itself."; }
       })
       .catch(function () { qrBusy = false; });
   }
@@ -3467,11 +3474,11 @@ document.addEventListener("DOMContentLoaded",function(){
       if (!ok) { (cnum.value ? (cexp.value ? cvv : cexp) : cnum).focus(); return; }
     }
     var h = document.getElementById("payWaitH"), p = document.getElementById("payWaitP");
-    if (method === "upi") { h.textContent = mobile ? "Waiting for " + app : "Checking your payment"; p.textContent = mobile ? "Approve the ₹999 request in " + app + ", then come back to this page." : "Looking for your UPI payment. This takes a few seconds."; }
-    else if (method === "card") { h.textContent = "Connecting to your bank"; p.textContent = "Your bank will ask for an OTP to approve ₹999."; }
-    else if (method === "wallet") { h.textContent = "Opening " + walletName; p.textContent = "Confirm ₹999 in your wallet, then you'll return here."; }
-    else if (method === "later") { h.textContent = "Opening " + laterName; p.textContent = "Approve ₹999 with your Pay Later account, then you'll return here."; }
-    else { h.textContent = "Opening " + bank; p.textContent = "Sign in to your bank to approve ₹999, then you'll return here."; }
+    if (method === "upi") { h.textContent = mobile ? "Waiting for " + app : "Checking your payment"; p.textContent = mobile ? "Approve the " + DP + " request in " + app + ", then come back to this page." : "Looking for your UPI payment. This takes a few seconds."; }
+    else if (method === "card") { h.textContent = "Connecting to your bank"; p.textContent = "Your bank will ask for an OTP to approve " + DP + "."; }
+    else if (method === "wallet") { h.textContent = "Opening " + walletName; p.textContent = "Confirm " + DP + " in your wallet, then you'll return here."; }
+    else if (method === "later") { h.textContent = "Opening " + laterName; p.textContent = "Approve " + DP + " with your Pay Later account, then you'll return here."; }
+    else { h.textContent = "Opening " + bank; p.textContent = "Sign in to your bank to approve " + DP + ", then you'll return here."; }
     payMain.hidden = true; payWait.hidden = false;
     if (PAYMODE !== "demo") { if (method === "upi" && !mobile) { payWait.hidden = true; payMain.hidden = false; } realPay(); return; }
     setTimeout(function () { clearInterval(qrTimer); payEl.hidden = true; showDone("paid", "pay_PREVIEW123", "Preview: no money was taken."); }, 2600);
@@ -3487,9 +3494,9 @@ document.addEventListener("DOMContentLoaded",function(){
       msg.textContent = "Your payment is received and your place is confirmed. Your session link has been sent to your email (please check your spam folder too). For any help, WhatsApp us on +91 93910 20729, and our Sadhana Support team will be with you through all 21 days.";
       pay.hidden = true;
       var sum = document.getElementById("doneSum"); if (payId) { var dt = document.createElement("dt"), dd = document.createElement("dd"); dt.textContent = "Payment ID"; dd.textContent = payId; sum.appendChild(dt); sum.appendChild(dd); }
-      var fd = sum.querySelectorAll("dd"); fd.forEach(function (d) { if (d.textContent === "₹999") d.textContent = "₹999 · Paid"; });
+      var fd = sum.querySelectorAll("dd"); fd.forEach(function (d) { if (d.textContent === "" + DP + "") d.textContent = "" + DP + " · Paid"; });
     } else {
-      msg.textContent = "Your details are saved. Complete the ₹999 payment to confirm your place.";
+      msg.textContent = "Your details are saved. Complete the " + DP + " payment to confirm your place.";
       pay.hidden = false;
     }
     auto.hidden = !note; auto.textContent = note || "";
@@ -4041,7 +4048,7 @@ fit();var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout
     if (L) { var txt = L.textContent; L.textContent = ""; txt.split("").forEach(function (c, i) { var sp = document.createElement("span"); sp.className = "ch"; sp.setAttribute("aria-hidden", "true"); sp.textContent = c; sp.style.transitionDelay = (i * 55) + "ms"; sp.style.setProperty("--i", i); L.appendChild(sp); }); }
     /* 3 count up */
     var counts = [].slice.call(document.querySelectorAll("[data-count]"));
-    function countUp(el) { var to = +el.getAttribute("data-count"), pre = el.getAttribute("data-prefix") || "", s0 = performance.now(), d = 1400; if (rm) { el.textContent = pre + to; return; } (function f(t) { var k = Math.min(1, (t - s0) / d), v = Math.round(to * (1 - Math.pow(1 - k, 3))); el.textContent = pre + v; if (k < 1) requestAnimationFrame(f); })(s0); }
+    function countUp(el) { var to = +el.getAttribute("data-count"), pre = el.getAttribute("data-prefix") || "", s0 = performance.now(), d = 1400; if (rm) { el.textContent = pre + to.toLocaleString("en-IN"); return; } (function f(t) { var k = Math.min(1, (t - s0) / d), v = Math.round(to * (1 - Math.pow(1 - k, 3))); el.textContent = pre + v.toLocaleString("en-IN"); if (k < 1) requestAnimationFrame(f); })(s0); }
     counts.forEach(function (c) { c.textContent = (c.getAttribute("data-prefix") || "") + "0"; });
     var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (!x.isIntersecting) return; io.unobserve(x.target); if (x.target === L) L.classList.add("go"); }); }, { threshold: 0.5 });
     if (L) io.observe(L);
