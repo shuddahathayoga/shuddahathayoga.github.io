@@ -30,7 +30,6 @@ var DP_EARLY = false; /* flat ₹2,999, no early bird */
 var DP = DP_EARLY ? "₹1,999" : "₹2,999", DP_PAISE = DP_EARLY ? 199900 : 299900;
 document.addEventListener("DOMContentLoaded", function () { if (DP_EARLY) return;
   document.querySelectorAll(".dp").forEach(function (e) { e.textContent = "₹2,999"; });
-  document.querySelectorAll('[data-count="2999"]').forEach(function (e) { e.setAttribute("data-count", "2999"); });
 });</script>
 <title>Dhriti 21-Day Hatha Yoga</title>
 <meta name="description" content="Dhriti Sadhana: a 21-day live online Classical Hatha Yoga program by Shudda Hathayoga. A new batch every lunar month, from Amavasya to Purnima. Daily at 3:30 am IST, in English or Telugu. ₹2,999.">
@@ -1041,17 +1040,17 @@ canvas.gl { position: absolute; inset: 0; width: 100%; height: 100%; display: bl
 .bts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
 .bt { position: relative; display: block; min-width: 0; }
 .bt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; z-index: 1; }
-.bt span { display: grid; justify-items: center; align-content: start; gap: 0.35rem; height: 100%; box-sizing: border-box; padding: 0.85rem 0.4rem 0.8rem; border-radius: 16px; border: 1px solid rgba(255,246,239,0.16); background: rgba(255,246,239,0.03); text-align: center; transition: background 160ms var(--sc-ease-out), border-color 160ms var(--sc-ease-out), transform 160ms var(--sc-ease-out); }
+.bt > span { display: grid; justify-items: center; align-content: start; gap: 0.35rem; height: 100%; box-sizing: border-box; padding: 0.85rem 0.4rem 0.8rem; border-radius: 16px; border: 1px solid rgba(255,246,239,0.16); background: rgba(255,246,239,0.03); text-align: center; transition: background 160ms var(--sc-ease-out), border-color 160ms var(--sc-ease-out), transform 160ms var(--sc-ease-out); }
 .bt i { width: 26px; height: 26px; color: var(--d-accent); display: grid; place-items: center; }
 .bt i svg { width: 100%; height: 100%; }
 .bt small { font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--d-accent); line-height: 1.25; min-height: 2.5em; display: grid; align-items: center; }
 .bt b { font-weight: 400; font-size: 0.8rem; letter-spacing: -0.01em; color: var(--d-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .bt input:checked + span { background: rgba(242,166,90,0.14); border-color: var(--d-accent); box-shadow: inset 0 0 0 1px var(--d-accent); }
 .bt input:focus-visible + span { outline: 2px solid var(--d-accent); outline-offset: 2px; }
-@media (hover: hover) and (pointer: fine) { .bt:hover span { border-color: rgba(242,166,90,0.6); } }
+@media (hover: hover) and (pointer: fine) { .bt:hover > span { border-color: rgba(242,166,90,0.6); } }
 @media (max-width: 640px) {
   .bts { grid-template-columns: 1fr; gap: 0.5rem; }
-  .bt span { grid-template-columns: 28px 1fr auto; justify-items: start; align-items: center; gap: 0.75rem; padding: 0.7rem 0.95rem; text-align: left; }
+  .bt > span { grid-template-columns: 28px 1fr auto; justify-items: start; align-items: center; gap: 0.75rem; padding: 0.7rem 0.95rem; text-align: left; }
   .bt small { min-height: 0; order: 2; justify-self: end; text-align: right; }
   .bt b { order: 1; font-size: var(--sc-t-base); }
   .bt i { width: 24px; height: 24px; order: 0; }
@@ -1574,7 +1573,7 @@ document.addEventListener("DOMContentLoaded",function(){
         <li class="jn jn--21"><b data-count="21">21</b><span>days, live</span><div class="jn__g jn__moons" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></li>
         <li class="jn jn--90"><div class="jn__ringwrap"><svg class="jn__ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" class="jn__track"/><circle cx="60" cy="60" r="54" class="jn__arc" pathLength="100"/></svg><b data-count="90">90</b></div><span>minutes a day</span></li>
         <li class="jn jn--5"><b data-count="2">2</b><span>languages: English and Telugu</span><div class="jn__g jn__icons" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M15.5 3.5a8 8 0 1 0 5 13.6A7 7 0 0 1 15.5 3.5z" fill="currentColor"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 17a6 6 0 0 1 12 0"/><path d="M2 20h20"/><path d="M12 3v4"/></svg></i><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="currentColor"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="15" cy="10" r="3.6" fill="currentColor" stroke="none"/><path d="M3 16h18"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 17a6 6 0 0 1 12 0"/><path d="M2 20h20"/><path d="M12 8V4"/></svg></i></div></li>
-        <li class="jn jn--price"><b data-count="2999" data-prefix="₹" class="jn__shine"><span class="dp">₹2,999</span></b><span>for everything</span></li>
+        <li class="jn jn--price"><b class="jn__shine"><span class="dp">₹2,999</span></b><span>for everything</span></li>
       </ul>
     </div>
   </section>
@@ -1658,7 +1657,7 @@ document.addEventListener("DOMContentLoaded",function(){
       <div class="hero-times j-times__box">
         <div class="hero-times__top"><span class="hero-times__l">3:30 am &middot; 90 min &middot; IST</span></div>
         <ul class="j-pills" role="radiogroup" aria-label="Choose your language"><li class="dawn-t on" role="radio" tabindex="0" aria-checked="true">3:30 <i>am</i> <span class="lang">English</span></li><li class="dawn-t" role="radio" tabindex="-1" aria-checked="false">3:30 <i>am</i> <span class="lang">Telugu</span></li></ul>
-        <a class="cta j-cta j-pick" id="jPick" href="#register">Register for the <b id="jPickT">English</b> batch</a>
+        <a class="cta j-cta j-pick" id="jPick" href="#register"><span>Register for the <strong id="jPickT">English</strong> batch</span></a>
         <div class="tzpick j-tz"><label for="tz">Show times for</label><select id="tz"><option value="auto">Your time</option><option value="Asia/Kolkata">India · IST</option><option value="Asia/Dubai">UAE · Dubai</option><option value="Asia/Riyadh">Saudi Arabia · Riyadh</option><option value="Asia/Qatar">Qatar · Doha</option><option value="Europe/London">UK · London</option><option value="Europe/Berlin">Europe · Berlin, Paris</option><option value="America/New_York">USA East · New York</option><option value="America/Chicago">USA Central · Chicago</option><option value="America/Los_Angeles">USA West · Los Angeles</option><option value="America/Toronto">Canada · Toronto</option><option value="Asia/Singapore">Singapore · Malaysia</option><option value="Australia/Sydney">Australia · Sydney</option><option value="Pacific/Auckland">New Zealand · Auckland</option></select></div>
       </div>
     </div>
@@ -3910,24 +3909,24 @@ fit();var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout
     var ring = el("g", {}); for (var k = 0; k < 72; k++) { var q = pt(k / 3, R + 24); el("circle", { cx: q[0], cy: q[1], r: k % 6 ? 0.7 : 1.3, fill: D.soft, opacity: k % 6 ? 0.35 : 0.7 }, ring); }
     el("circle", { r: R, fill: "none", stroke: D.line, "stroke-width": 1 });
     for (var h = 0; h < 24; h++) { var a = pt(h, R + 9), b2 = pt(h, R + (h % 6 ? 13 : 17)); el("line", { x1: a[0], y1: a[1], x2: b2[0], y2: b2[1], stroke: D.line, "stroke-width": h % 6 ? 1 : 1.4 }); }
-    [["12 AM", 0], ["6 AM", 6], ["12 PM", 12], ["6 PM", 18]].forEach(function (l) { var p = pt(l[1], R + 36); var t = el("text", { x: p[0], y: p[1] + 4, "text-anchor": "middle", "font-size": "9.5", fill: D.soft, "font-family": "Questrial, sans-serif", "letter-spacing": "1" }); t.textContent = l[0]; });
+    [["12 AM", 0], ["6 AM", 6], ["12 PM", 12], ["6 PM", 18]].forEach(function (l) { var p = pt(l[1], R + 30); var t = el("text", { x: p[0], y: p[1] + 3, "text-anchor": "middle", "font-size": "8.5", fill: "#C8D9D1", "font-family": "Questrial, sans-serif", "letter-spacing": "1" }); t.textContent = l[0]; });
     /* hand */
     var hand = el("g", {});
     el("circle", { cx: 0, cy: -(R - 24), r: 9, fill: "#F2A65A", opacity: 0.25, class: "jhand-halo" }, hand);
     el("circle", { cx: 0, cy: -(R - 24), r: 5.5, fill: "#F2A65A", class: "jhand-core" }, hand);
-    el("circle", { r: 60, fill: D.bg0, opacity: 0.92, stroke: D.line });
+    el("circle", { r: 64, fill: "#F8EBDD", opacity: 0.98, stroke: D.line });
     /* arcs */
     var arcs = B.map(function (s, i) {
       var p = el("path", { d: arc(s.h0, s.h1, R), fill: "none", stroke: D.slot, "stroke-width": 13, "stroke-linecap": "round", pathLength: "100", "stroke-dasharray": "100", "stroke-dashoffset": reduce ? "0" : "100", style: "cursor:pointer;transition:stroke-dashoffset 900ms cubic-bezier(.2,.7,.2,1) " + (i * 140) + "ms, stroke 500ms, stroke-width 500ms" });
-      p.addEventListener("mouseenter", function () { if (locked) return; hold = true; setActive(i); }); p.addEventListener("mouseleave", function () { hold = false; });
+      p.addEventListener("click", function () { if (window.__dialPick) window.__dialPick(i); else setActive(i); });
       return p;
     });
     /* centre text */
     var cg = el("g", { style: "transition:opacity 320ms" });
-    var t0 = el("text", { x: 0, y: -22, "text-anchor": "middle", "font-size": "7.5", fill: D.soft, "font-family": "Questrial, sans-serif", "letter-spacing": "1.2" }, cg); t0.textContent = "BRAHMA MUHURTAM · 90 MIN";
-    var t1 = el("text", { x: 0, y: 6, "text-anchor": "middle", "font-size": "24", fill: D.ink, "font-family": "Marcellus, serif" }, cg);
-    var t2 = el("text", { x: 0, y: 24, "text-anchor": "middle", "font-size": "9", fill: D.soft, "font-family": "Questrial, sans-serif", "letter-spacing": "0.6" }, cg);
-    var t3 = el("text", { x: 0, y: 40, "text-anchor": "middle", "font-size": "7.5", fill: D.hot, "font-family": "Questrial, sans-serif", "letter-spacing": "1.2" }, cg);
+    var t0 = el("text", { x: 0, y: -23, "text-anchor": "middle", "font-size": "8.5", fill: "#654834", "font-family": "Questrial, sans-serif", "letter-spacing": "0.8" }, cg); t0.textContent = "90 MIN · LIVE";
+    var t1 = el("text", { x: 0, y: 6, "text-anchor": "middle", "font-size": "21", fill: "#173D33", "font-family": "Marcellus, serif" }, cg);
+    var t2 = el("text", { x: 0, y: 24, "text-anchor": "middle", "font-size": "8.5", fill: "#654834", "font-family": "Questrial, sans-serif", "letter-spacing": "0.3" }, cg);
+    var t3 = el("text", { x: 0, y: 40, "text-anchor": "middle", "font-size": "8", fill: "#805124", "font-family": "Questrial, sans-serif", "letter-spacing": "0.9" }, cg);
     var rows = [].slice.call(document.querySelectorAll(".slot"));
     rows.forEach(function (r, i) { r.addEventListener("mouseenter", function () { if (locked) return; hold = true; setActive(i); }); r.addEventListener("mouseleave", function () { hold = false; }); r.addEventListener("click", function () { if (window.__dialPick) window.__dialPick(i); else setActive(i); }); });
     var cur = -1, ang = 0, target = 0, hold = false, seen = false, inView = false, heroView = false, locked = false, lastSwitch = 0;
@@ -3956,7 +3955,7 @@ fit();var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout
     var spin = 0, prev = 0;
     function loop(t) {
       var dt = prev ? Math.min(64, t - prev) : 16; prev = t;
-      if (!locked && !hold && heroView && !inView && t - lastSwitch > 2800) setActive((cur + 1) % B.length);
+      // Keep the selected language stable; only explicit input changes it.
       if (inView) {
         spin = (spin + dt * 0.004) % 360; ring.setAttribute("transform", "rotate(" + spin + ")");
         ang += (target - ang) * Math.min(1, dt * 0.006); hand.setAttribute("transform", "rotate(" + ang + ")");
@@ -4161,15 +4160,14 @@ fit();var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout
       [pills, heroPills].forEach(function (g) { g.forEach(function (p, j) { p.classList.toggle("on", j === i); p.setAttribute("aria-checked", j === i ? "true" : "false"); p.tabIndex = j === i ? 0 : -1; }); });
       var shown = window.__dialLabel ? window.__dialLabel(i) : labels[i];
       if (pickT) pickT.textContent = shown;
-      if (heroCta && window.__dialLocked && window.__dialLocked()) heroCta.innerHTML = "Register for the <b>" + shown + "</b> batch";
+      if (heroCta && window.__dialLocked && window.__dialLocked()) heroCta.innerHTML = "<span>Register for " + shown + "</span><b><span class=\"dp\">" + DP + "</span></b>";
     };
     function locked() { return window.__dialLocked && window.__dialLocked(); }
     function preview(i) { if (locked()) return; clearTimeout(holdT); window.__dialHold(true); window.__dialSet(i); }
     function choose(i) { clearTimeout(holdT); window.__dialLock(); window.__dialHold(true); window.__dialSet(i); window.__dialOn(i); }
     window.__dialPick = choose;
     [pills, heroPills].forEach(function (g) { g.forEach(function (p, i) {
-      p.addEventListener("mouseenter", function () { preview(i); });
-      p.addEventListener("mouseleave", function () { if (!locked()) holdT = setTimeout(function () { window.__dialHold(false); }, 2500); });
+      // Hover styles are visual only; clicking or keyboard navigation changes the selection.
       p.addEventListener("click", function () { choose(i); });
       p.addEventListener("keydown", function (e) {
         var n = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
@@ -4266,4 +4264,70 @@ fit();var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout
   #faq .faq__a { padding: 0 1.2rem 1.3rem; }
 }
 </style>
+<style id="shy-layout-qa-20261219">
+/* Responsive polish: keep the Night Lotus design, prices and data flow intact. */
+.hero-pick, .j-pills { display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem!important; width:min(100%,19rem); margin-inline:auto!important; }
+.j .j-times__box .j-pills { width:min(100%,25rem); }
+.hero-pick li, .j-pills li { min-width:0; text-align:center; border-radius:18px; line-height:1.2; padding:.7em 1em; }
+.hero-pick li i, .j-pills li i { color:#D6E3DE; }
+.hero-pick li:not(.on),.j-pills li:not(.on) { color:#FFF6EF; border-color:rgba(255,246,239,.26)!important; }
+.hero-pick li.on i,.j-pills li.on i { color:#3A2518!important; }
+.hero-pick li .lang,.j-pills li .lang { opacity:1; margin:.25rem 0 0; color:inherit; }
+.hero-pick li .daytag,.j-pills li .daytag { color:#FFD9A8; background:#3A2A16; margin:.32rem 0 0; line-height:1.2; padding:.17em .53em; }
+.hero-pick li.on .daytag,.j-pills li.on .daytag { color:#FFD9A8; background:#3A2A16; }
+.j-pick { gap:0; justify-content:center; text-align:center; white-space:normal; min-width:0; max-width:100%; }
+.j-pick strong { font-weight:600; color:inherit; }
+.j-tz { max-width:100%; justify-content:center; }
+.j-tz select,.tzmini select { min-width:0; max-width:100%; }
+.reg__body,.pay__body { overflow-x:hidden; scrollbar-gutter:stable; }
+.bt > span { gap:.35rem; padding:1rem .75rem; }
+.bt small { min-height:0; line-height:1.4; font-size:.76rem; }
+.bt b { white-space:normal; font-size:.92rem; line-height:1.35; overflow-wrap:anywhere; }
+.bt b .daytag { display:block; width:max-content; max-width:100%; height:auto; margin:.3rem auto 0; padding:.2rem .55rem; border:0; border-radius:999px; font-size:.64rem; line-height:1.2; color:#FFD9A8; background:rgba(242,166,90,.19); }
+.bt__ist { font-size:.74rem; line-height:1.3; margin:0; color:#D6E3DE; }
+.reg .steps { flex-wrap:wrap; }
+.reg__body > *, .pay__body > *, .reg__head, .pay__sum, .reg .fld { min-width:0; }
+.pay__sum { grid-template-columns:minmax(0,1fr) auto; }
+.pay__sum b,.pay__sum #paySumBatch { overflow-wrap:anywhere; }
+.pay__sum .pay__amt .dp { font:inherit; color:inherit; }
+.pay__tabs { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.pay__tabs button { min-height:44px; min-width:0; }
+.reg .cta,.pay__go { white-space:normal; text-align:center; overflow-wrap:anywhere; }
+@media (max-width:640px) {
+  .bt > span { grid-template-columns:28px minmax(0,1fr); grid-template-rows:auto auto auto; gap:.24rem .8rem; align-items:center; justify-items:start; padding:.8rem 1rem; text-align:left; }
+  .bt i { grid-column:1;grid-row:1/span 3;order:0; }
+  .bt small { grid-column:2;grid-row:1; order:0;justify-self:start;text-align:left; }
+  .bt b { grid-column:2;grid-row:2;order:0;display:flex;align-items:center;flex-wrap:wrap;gap:.3rem;font-size:clamp(.84rem,3.8vw,.96rem); }
+  .bt b .daytag { display:inline-block; margin:0; }
+  .bt__ist { grid-column:2;grid-row:3; }
+  .pay__tabs { grid-template-columns:repeat(2,minmax(0,1fr)); border-radius:16px; }
+  .pay__tabs button { grid-column:auto; font-size:.83rem; }
+  .j-times.fit { padding-block:5.1rem 5.5rem!important; min-height:auto; }
+  .j-times.fit .dial { width:min(72vw,17.5rem)!important;height:auto;aspect-ratio:1;margin-top:1.4rem!important; }
+  .j-times.fit .hero-times { margin-top:1rem!important; }
+  .j .j-times__box { gap:.85rem; }
+  .j-times .hero-times__l { font-size:.75rem; }
+  .j-times.fit .j-pills li { font-size:1rem!important; padding:.7rem .45rem!important; }
+  .reg__head { padding:1rem 1rem .85rem; }
+  .reg__head h2 { font-size:clamp(1.65rem,6.6vw,2.25rem); }
+  .reg__head > .label { padding-right:2.65rem; font-size:.65rem; line-height:1.35; }
+  .reg__head p:not(.label) { font-size:.86rem;line-height:1.4; }
+  .reg__x { top:.65rem;right:.65rem;width:36px;height:36px; }
+  .reg__body { padding:1rem; }
+  .reg .steps { gap:.35rem; margin-top:.65rem; }
+  .sec__h span { flex:0 0 26px; }
+  .pay__sum { padding:.85rem;gap:.3rem .6rem; }
+  .pay__sum .pay__amt { font-size:clamp(1.25rem,5.5vw,1.8rem); }
+  .pay__sum small { letter-spacing:.06em; }
+}
+@media (max-width:480px) {
+  .j .j-hero__copy .hero-times ul,.j .j-times__box .j-pills { width:min(100%,22rem); }
+  .hero-pick li .daytag,.j-pills li .daytag { position:static; inset:auto; box-shadow:none; margin-top:.26rem; font-size:.59rem; }
+  .j-bar__in { gap:.5rem; padding-left:.8rem; }
+  .j-bar .j-cta { padding:.8em .95em; }
+}
+@media (max-width:360px) { .reg__head .steps li { font-size:.62rem; padding:.3rem .55rem; } .reg__body,.pay__body { padding-inline:.85rem; } .pay__sum { grid-template-columns:minmax(0,1fr); } .pay__sum .pay__amt { grid-column:1;grid-row:auto; } .j-pick { padding:.85rem 1.25rem; } }
+
+</style>
 </body></html>
+

@@ -972,4 +972,32 @@ unlock();
   try{new ResizeObserver(onScroll).observe(document.body)}catch(e){}
   onScroll()})();
 </script>
+<style id="shy-layout-qa-20261219">
+/* Booking controls: keep the existing session prices, data and workflow. */
+.top .in > *, .step > *, .hero .copy, .pick, .fmt, .co > *, .sch-main > * { min-width:0; }
+.pick h3,.fmt .t,.co-list dd,.co-calc div { overflow-wrap:anywhere; }
+.pick .meta { align-items:center; }
+.btn { text-align:center; }
+.sch-wk span { letter-spacing:.035em; }
+@media (max-width:680px){
+  .top .in { gap:.55rem; }
+  .brand { font-size:.94rem;padding:7px 11px 7px 9px;gap:6px; }
+  .navbtn { flex:none;padding:.45rem .78rem; }
+  .rail ol { overflow-x:auto; overflow-y:hidden; justify-content:flex-start; gap:.25rem; padding-inline:2px; }
+  .rail ol li,.rail a { flex:none; }
+  .rail a.now { padding-right:.65rem; }
+  .pick p { display:block; -webkit-line-clamp:unset; overflow:visible; }
+  .co-total { position:static; }
+  .sch-cal,.sch-times { padding:.85rem; }
+  .sch-wk,.sch-grid { gap:.2rem; }
+  .sch-grid button { min-width:0; border-radius:8px; }
+  .co-list { grid-template-columns:minmax(0,1fr);gap:.25rem; padding:1rem; }
+  .co-list dd + dt { margin-top:.55rem; }
+  .bar .in { gap:.65rem; }
+  .bar .btn { padding:.7rem .95rem; }
+}
+@media (max-width:360px) { .hero .copy>div:last-child { grid-template-columns:1fr!important; } .hero .copy>div:last-child .btn { width:100%; } .facts { grid-template-columns:minmax(0,1fr); } .facts li:last-child{grid-column:auto} .rail a{padding:.25rem}.rail a.now{padding-right:.5rem;gap:.3rem} .bar .sum b{font-size:1rem}.bar .sum span{font-size:.78rem} }
+
+</style>
 </body></html>
+
