@@ -28,6 +28,8 @@ document.addEventListener("click",function(e){if(window.__dhritiReady)return;var
 .j-ring{container-type:inline-size}
 .j .j-ring .j-price,.j-ring .j-price{font-size:17cqi;white-space:nowrap;letter-spacing:-0.02em}
 .j-ring .j-moonday{white-space:nowrap}
+/* Soft round edge on the moon glow so it never shows a square corner */
+.j-ring .gl{-webkit-mask-image:radial-gradient(circle closest-side,#000 90%,transparent 100%);mask-image:radial-gradient(circle closest-side,#000 90%,transparent 100%)}
 /* Two language chips: each as wide as its words, never overlapping */
 .j-offer .cbatch{grid-template-columns:repeat(2,max-content);max-width:none}
 .j-offer .cbatch li{overflow:visible}
