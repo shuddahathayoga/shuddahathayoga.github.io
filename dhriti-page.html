@@ -23,6 +23,17 @@ document.addEventListener("click",function(e){if(window.__dhritiReady)return;var
 @media (min-width:761px) and (max-height:900px){.j-times.fit .j-pills li{padding:.55em 1.1em!important;font-size:clamp(.95rem,2.1svh,1.25rem)!important}.j-times.fit .j-pick{font-size:clamp(.95rem,2svh,1.15rem)!important;padding:.85em 1.8em!important}.j-times.fit .hero-times>*+*{margin-top:clamp(10px,1.8svh,22px)!important}}
 .wa.fit-off{opacity:0!important;pointer-events:none!important;transition:opacity .3s}
 </style>
+<style id="offer-polish">
+/* Price sits inside the moon ring at every width: sized from the ring, not the window */
+.j-ring{container-type:inline-size}
+.j .j-ring .j-price,.j-ring .j-price{font-size:17cqi;white-space:nowrap;letter-spacing:-0.02em}
+.j-ring .j-moonday{white-space:nowrap}
+/* Two language chips: each as wide as its words, never overlapping */
+.j-offer .cbatch{grid-template-columns:repeat(2,max-content);max-width:none}
+.j-offer .cbatch li{overflow:visible}
+/* Footer links: comfortable to tap on phones */
+.j-legal a{display:inline-block;padding-block:10px}
+</style>
 </head>
 <body>
 <script>/* Dhriti price ₹2,999. Must match the Wix backend razorpayOrder amount. */
@@ -4052,7 +4063,7 @@ fit();var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout
     jns.forEach(function (j) { io2.observe(j); });
     /* 3 the moon journey follows the scroll of the pinned offer */
     var off = document.querySelector(".j-offer"), mt = document.getElementById("jMoonTxt");
-    function ringTick() { if (off) { var v = parseFloat(getComputedStyle(off).getPropertyValue("--sc-p")); v = isNaN(v) ? 0 : Math.max(0, Math.min(1, v * 1.2)); window.__jRingP = v; if (mt) { var d = Math.min(21, Math.max(1, Math.round(v * 20) + 1)); mt.textContent = d === 1 ? "Amavasya · Day 1" : (d - 1 === BATCH.purnimaIdx ? "Purnima · Day " + d : d === 21 ? "Day 21 · Complete" : "Day " + d); } } requestAnimationFrame(ringTick); }
+    function ringTick() { if (off) { var v = parseFloat(getComputedStyle(off).getPropertyValue("--sc-p")); v = isNaN(v) ? 0 : Math.max(0, Math.min(1, v * 1.2)); window.__jRingP = v; if (mt) { var d = Math.min(21, Math.max(1, Math.round(v * 20) + 1)); mt.textContent = d === 1 ? "Amavasya · Day 1" : (d - 1 === BATCH.purnimaIdx ? "Purnima · Day " + d + " of 21" : d === 21 ? "Day 21 · Complete" : "Day " + d + " of 21"); } } requestAnimationFrame(ringTick); }
     requestAnimationFrame(ringTick);
     /* 4 photo settles from a gentle zoom; caption rises */
     var ph = document.getElementById("jphoto"), img = ph && ph.querySelector("img"), cap = ph && ph.querySelector(".j-big2");
