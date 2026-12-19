@@ -3909,7 +3909,7 @@ fit();var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout
     var ring = el("g", {}); for (var k = 0; k < 72; k++) { var q = pt(k / 3, R + 24); el("circle", { cx: q[0], cy: q[1], r: k % 6 ? 0.7 : 1.3, fill: D.soft, opacity: k % 6 ? 0.35 : 0.7 }, ring); }
     el("circle", { r: R, fill: "none", stroke: D.line, "stroke-width": 1 });
     for (var h = 0; h < 24; h++) { var a = pt(h, R + 9), b2 = pt(h, R + (h % 6 ? 13 : 17)); el("line", { x1: a[0], y1: a[1], x2: b2[0], y2: b2[1], stroke: D.line, "stroke-width": h % 6 ? 1 : 1.4 }); }
-    [["12 AM", 0], ["6 AM", 6], ["12 PM", 12], ["6 PM", 18]].forEach(function (l) { var p = pt(l[1], R + 30); var t = el("text", { x: p[0], y: p[1] + 3, "text-anchor": "middle", "font-size": "8.5", fill: "#C8D9D1", "font-family": "Questrial, sans-serif", "letter-spacing": "1" }); t.textContent = l[0]; });
+    [["12 AM", 0], ["6 AM", 6], ["12 PM", 12], ["6 PM", 18]].forEach(function (l) { var p = pt(l[1], R + 30); var t = el("text", { x: p[0], y: p[1] + 3, "text-anchor": "middle", "font-size": "9.5", fill: "#E1EDE7", "font-family": "Questrial, sans-serif", "letter-spacing": "1" }); t.textContent = l[0]; });
     /* hand */
     var hand = el("g", {});
     el("circle", { cx: 0, cy: -(R - 24), r: 9, fill: "#F2A65A", opacity: 0.25, class: "jhand-halo" }, hand);
@@ -3922,13 +3922,13 @@ fit();var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout
       return p;
     });
     /* centre text */
-    var cg = el("g", { style: "transition:opacity 320ms" });
+    var cg = el("g", { class: "dial-center" });
     var t0 = el("text", { x: 0, y: -23, "text-anchor": "middle", "font-size": "8.5", fill: "#654834", "font-family": "Questrial, sans-serif", "letter-spacing": "0.8" }, cg); t0.textContent = "90 MIN · LIVE";
     var t1 = el("text", { x: 0, y: 6, "text-anchor": "middle", "font-size": "21", fill: "#173D33", "font-family": "Marcellus, serif" }, cg);
     var t2 = el("text", { x: 0, y: 24, "text-anchor": "middle", "font-size": "8.5", fill: "#654834", "font-family": "Questrial, sans-serif", "letter-spacing": "0.3" }, cg);
     var t3 = el("text", { x: 0, y: 40, "text-anchor": "middle", "font-size": "8", fill: "#805124", "font-family": "Questrial, sans-serif", "letter-spacing": "0.9" }, cg);
     var rows = [].slice.call(document.querySelectorAll(".slot"));
-    rows.forEach(function (r, i) { r.addEventListener("mouseenter", function () { if (locked) return; hold = true; setActive(i); }); r.addEventListener("mouseleave", function () { hold = false; }); r.addEventListener("click", function () { if (window.__dialPick) window.__dialPick(i); else setActive(i); }); });
+    rows.forEach(function (r, i) { r.addEventListener("click", function () { if (window.__dialPick) window.__dialPick(i); else setActive(i); }); });
     var cur = -1, ang = 0, target = 0, hold = false, seen = false, inView = false, heroView = false, locked = false, lastSwitch = 0;
     var ZN = "IST", O = B.map(function (b) { return { h0: b.h0, h1: b.h1, t: b.t, e: b.e }; });
     function locT(tz, h) { var ms = Date.UTC(BATCH.y, BATCH.m, BATCH.d, Math.floor(h), Math.round((h % 1) * 60)) - 330 * 60000, q = {};
@@ -3949,8 +3949,7 @@ fit();var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout
       while (tg < target - 1) tg += 360; target = tg; if (reduce) ang = target;
       arcs.forEach(function (p, j) { p.setAttribute("stroke", j === i ? D.hot : D.slot); p.setAttribute("stroke-width", j === i ? 17 : 13); p.setAttribute("filter", j === i ? "url(#dglow)" : ""); });
       rows.forEach(function (r, j) { r.classList.toggle("on", j === i); }); if (window.__dialOn) window.__dialOn(i);
-      cg.style.opacity = reduce ? 1 : 0;
-      setTimeout(function () { t1.textContent = s.t; t2.textContent = "to " + s.e + " " + ZN; t3.textContent = s.tag.toUpperCase(); cg.style.opacity = 1; }, reduce ? 0 : 200);
+      t1.textContent = s.t; t2.textContent = "to " + s.e + " " + ZN; t3.textContent = s.tag.toUpperCase(); cg.style.opacity = 1;
     }
     var spin = 0, prev = 0;
     function loop(t) {
@@ -3959,7 +3958,7 @@ fit();var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout
       if (inView) {
         spin = (spin + dt * 0.004) % 360; ring.setAttribute("transform", "rotate(" + spin + ")");
         ang += (target - ang) * Math.min(1, dt * 0.006); hand.setAttribute("transform", "rotate(" + ang + ")");
-        if (!hold && !locked && seen && t - lastSwitch > 2800) setActive((cur + 1) % B.length);
+        // The dial is animated, but never changes the chosen language.
       }
       requestAnimationFrame(loop);
     }
@@ -4328,6 +4327,13 @@ fit();var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout
 }
 @media (max-width:360px) { .reg__head .steps li { font-size:.62rem; padding:.3rem .55rem; } .reg__body,.pay__body { padding-inline:.85rem; } .pay__sum { grid-template-columns:minmax(0,1fr); } .pay__sum .pay__amt { grid-column:1;grid-row:auto; } .j-pick { padding:.85rem 1.25rem; } }
 
+</style>
+
+<style id="dial-readability-final">
+#dial .dial-center{opacity:1!important;transition:none!important}
+#dial .dial-center text{opacity:1!important;fill:#37271b!important;font-weight:500}
+#dial .dial-center text:nth-child(2){fill:#12382f!important;font-weight:600}
+#dial .dial-center text:nth-child(3),#dial .dial-center text:nth-child(4){font-size:9.5px!important}
 </style>
 </body></html>
 
