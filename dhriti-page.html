@@ -33,9 +33,10 @@ document.addEventListener("click",function(e){if(window.__dhritiReady)return;var
 /* Two language chips: each as wide as its words, never overlapping */
 .j-offer .cbatch{grid-template-columns:repeat(2,max-content);max-width:none}
 .j-offer .cbatch li{overflow:visible}
-/* Footer links: comfortable to tap on phones */
-.j-legal a{display:inline-block;padding-block:10px}
 .wa.pay-clear{opacity:0!important;pointer-events:none!important;transition:opacity .3s}
+</style>
+<style id="dial-size-restore">/* Dial back to its original size (22rem, 78vw on phones); the screen-fit code no longer shrinks it */
+#times.j-times.fit .dial{width:min(78vw,22rem)!important;height:auto!important;aspect-ratio:1}
 </style>
 </head>
 <body>
