@@ -35,6 +35,7 @@ document.addEventListener("click",function(e){if(window.__dhritiReady)return;var
 .j-offer .cbatch li{overflow:visible}
 /* Footer links: comfortable to tap on phones */
 .j-legal a{display:inline-block;padding-block:10px}
+.wa.pay-clear{opacity:0!important;pointer-events:none!important;transition:opacity .3s}
 </style>
 </head>
 <body>
@@ -4348,5 +4349,12 @@ fit();var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout
 #dial .dial-center text:nth-child(2){fill:#12382f!important;font-weight:600}
 #dial .dial-center text:nth-child(3),#dial .dial-center text:nth-child(4){font-size:9.5px!important}
 </style>
+<script id="wa-clear">
+/* The floating chat button steps aside while the payment note, register button or footer links are on screen, so it never covers them. */
+(function(){var wa=document.getElementById("wa");if(!wa||!("IntersectionObserver" in window))return;
+var els=[].slice.call(document.querySelectorAll(".j-offer .j-small,.j-offer .j-cta--xl,.j-foot,[data-cta]")),seen=new Set();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?seen.add(e.target):seen.delete(e.target)});wa.classList.toggle("pay-clear",seen.size>0)},{rootMargin:"0px 0px -40px 0px"});
+els.forEach(function(el){io.observe(el)});})();
+</script>
 </body></html>
 
