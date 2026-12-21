@@ -3667,7 +3667,7 @@ fit();var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout
         if (!ist) { if (!extra) { extra = document.createElement("em"); extra.className = "bt__ist"; lab.appendChild(extra); } extra.textContent = IST_TXT[i] + " IST"; } else if (extra) extra.remove();
       });
       if (heroL) { var hl = ist ? "తెల్లవారుజామున 3:30 లేదా ఉదయం 6:00 &middot; 90 నిమిషాలు" : "90 నిమిషాలు &middot; " + name; [].forEach.call(document.querySelectorAll(".hero-times__l"), function (x) { x.innerHTML = x.hasAttribute("data-nozone") ? "తెల్లవారుజామున 3:30 లేదా ఉదయం 6:00 &middot; 90 నిమిషాలు" : hl; }); }
-      if (cbL) cbL.innerHTML = "3:30 am or 6:00 am IST &middot; choose your language" + (ist ? "" : " &middot; " + name);
+      if (cbL) cbL.innerHTML = "తెల్లవారుజామున 3:30 లేదా ఉదయం 6:00 (IST) &middot; మీ భాష ఎంచుకోండి" + (ist ? "" : " &middot; " + name);
       if (hint) hint.textContent = ist ? "సమయాలు IST లో. తెల్లవారుజామున 3:30 బ్రహ్మ ముహూర్తం." : "సమయాలు " + name + " లో, కింద IST.";
       window.__tzNow = [tz, ist ? "IST" : name]; if (window.__dialTZ) window.__dialTZ(tz, ist ? "IST" : name);
     }
