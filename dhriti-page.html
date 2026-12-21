@@ -38,7 +38,17 @@ document.addEventListener("click",function(e){if(window.__dhritiReady)return;var
 <style id="dial-size-restore">/* Dial back to its original size (22rem, 78vw on phones); the screen-fit code no longer shrinks it */
 #times.j-times.fit .dial{width:min(78vw,22rem)!important;height:auto!important;aspect-ratio:1}
 </style>
-</head>
+<style id="jsub-css">
+.j-grad{font-style:italic;background:linear-gradient(95deg,#A9B8FF 0%,#D9A6E0 30%,#F7B9A1 55%,#F2A65A 78%,#F7C14B 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .08em .06em}
+.j-sub{margin:1em auto 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.6rem .6rem;max-width:40rem;font-size:clamp(.95rem,.85rem + .45vw,1.15rem);color:#D6E3DE}
+.tchip{display:inline-flex;align-items:center;gap:.5em;padding:.45em .95em .45em .55em;border-radius:999px;white-space:nowrap;line-height:1.2}
+.tchip svg{width:1.35em;height:1.35em;flex:none}
+.tchip b{font-weight:400;font-family:var(--sc-font-display);font-size:1.12em}
+.tchip.moon{background:linear-gradient(135deg,rgba(35,64,107,.95),rgba(76,63,140,.85));color:#DCE3FF;box-shadow:0 0 0 1px rgba(169,184,255,.35),0 10px 28px -12px rgba(120,130,255,.7)}
+.tchip.sun{background:linear-gradient(135deg,rgba(242,166,90,.95),rgba(247,193,75,.92));color:#2A1405;box-shadow:0 0 0 1px rgba(255,217,168,.5),0 10px 28px -12px rgba(242,166,90,.85)}
+.tchip.lang{background:rgba(255,246,239,.06);color:#FFF6EF;box-shadow:0 0 0 1px rgba(255,246,239,.18);padding-left:.95em}
+.j-sub .br{flex-basis:100%;height:0}
+</style></head>
 <body>
 <script>/* Dhriti price ₹2,999. Must match the Wix backend razorpayOrder amount. */
 var DP_EARLY = false; /* flat ₹2,999, no early bird */
@@ -1668,7 +1678,7 @@ document.addEventListener("DOMContentLoaded",function(){
   <section class="j-sec j-times" id="times">
     <div class="wrap j-center" data-sc-in>
       <p class="j-eyebrow">Choose your time</p>
-      <h2 class="j-h2">Brahma Muhurtam, or 6 am. Two languages.</h2>
+      <h2 class="j-h2">Rise in<br><span class="j-grad">Brahma Muhurtam.</span></h2><p class="j-sub"><span style="flex-basis:100%;text-align:center;color:#B6CCC4">Or with the first light.</span><span class="tchip moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.5a8 8 0 1 0 5 13.6A7 7 0 0 1 15.5 3.5z" fill="#C9D2FF"/><circle cx="6" cy="5" r="1" fill="#fff"/><circle cx="9.5" cy="2.8" r=".7" fill="#fff"/></svg><b>3:30 am</b></span><span class="tchip sun"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v1.6H3zM6.5 18a5.5 5.5 0 0 1 11 0z" fill="#7A2E0B"/><path d="M12 9.5V6.5M6.6 12 4.6 10M17.4 12l2-2" stroke="#7A2E0B" stroke-width="1.7" stroke-linecap="round"/></svg><b>6:00 am</b></span><span class="br"></span><span class="tchip lang">English</span><span class="tchip lang">తెలుగు Telugu</span></p>
       <div class="dial j-dial"><svg id="dial" viewBox="-152 -152 304 304" role="img" aria-label="A 24-hour dial showing the 3:30 am and 6:00 am batches"></svg></div>
       <div class="hero-times j-times__box">
         <div class="hero-times__top"><span class="hero-times__l">3:30 or 6:00 am &middot; 90 min &middot; IST</span></div>
