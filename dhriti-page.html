@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta property="og:title" content="Dhriti Sadhana · 21-Day Live Online Hatha Yoga">
-<meta property="og:description" content="Classical Hatha Yoga structured by Sadhguru. 21 days from new moon to full moon, a new batch every lunar month. Daily at 3:30 am IST, in English or Telugu. ₹2,999. Shudda Hathayoga.">
+<meta property="og:description" content="Classical Hatha Yoga structured by Sadhguru. 21 days from new moon to full moon, a new batch every lunar month. Daily at 3:30 am or 6:00 am IST, in English or Telugu. ₹2,999. Shudda Hathayoga.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#04211C">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2304211C'/%3E%3Cpath fill='%23F2A65A' d='M12 4c2 3 3 5.5 3 8.2 0 2.6-1.3 4.6-3 5.8-1.7-1.2-3-3.2-3-5.8C9 9.5 10 7 12 4z'/%3E%3C/svg%3E">
@@ -38,7 +38,17 @@ document.addEventListener("click",function(e){if(window.__dhritiReady)return;var
 <style id="dial-size-restore">/* Dial back to its original size (22rem, 78vw on phones); the screen-fit code no longer shrinks it */
 #times.j-times.fit .dial{width:min(78vw,22rem)!important;height:auto!important;aspect-ratio:1}
 </style>
-</head>
+<style id="jsub-css">
+.j-grad{font-style:italic;background:linear-gradient(95deg,#A9B8FF 0%,#D9A6E0 30%,#F7B9A1 55%,#F2A65A 78%,#F7C14B 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .08em .06em}
+.j-sub{margin:1em auto 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.6rem .6rem;max-width:40rem;font-size:clamp(.95rem,.85rem + .45vw,1.15rem);color:#D6E3DE}
+.tchip{display:inline-flex;align-items:center;gap:.5em;padding:.45em .95em .45em .55em;border-radius:999px;white-space:nowrap;line-height:1.2}
+.tchip svg{width:1.35em;height:1.35em;flex:none}
+.tchip b{font-weight:400;font-family:var(--sc-font-display);font-size:1.12em}
+.tchip.moon{background:linear-gradient(135deg,rgba(35,64,107,.95),rgba(76,63,140,.85));color:#DCE3FF;box-shadow:0 0 0 1px rgba(169,184,255,.35),0 10px 28px -12px rgba(120,130,255,.7)}
+.tchip.sun{background:linear-gradient(135deg,rgba(242,166,90,.95),rgba(247,193,75,.92));color:#2A1405;box-shadow:0 0 0 1px rgba(255,217,168,.5),0 10px 28px -12px rgba(242,166,90,.85)}
+.tchip.lang{background:rgba(255,246,239,.06);color:#FFF6EF;box-shadow:0 0 0 1px rgba(255,246,239,.18);padding-left:.95em}
+.j-sub .br{flex-basis:100%;height:0}
+</style></head>
 <body>
 <script>/* Dhriti price ₹2,999. Must match the Wix backend razorpayOrder amount. */
 var DP_EARLY = false; /* flat ₹2,999, no early bird */
@@ -47,7 +57,7 @@ document.addEventListener("DOMContentLoaded", function () { if (DP_EARLY) return
   document.querySelectorAll(".dp").forEach(function (e) { e.textContent = "₹2,999"; });
 });</script>
 <title>Dhriti 21-Day Hatha Yoga</title>
-<meta name="description" content="Dhriti Sadhana: a 21-day live online Classical Hatha Yoga program by Shudda Hathayoga. A new batch every lunar month, from Amavasya to Purnima. Daily at 3:30 am IST, in English or Telugu. ₹2,999.">
+<meta name="description" content="Dhriti Sadhana: a 21-day live online Classical Hatha Yoga program by Shudda Hathayoga. A new batch every lunar month, from Amavasya to Purnima. Daily at 3:30 am or 6:00 am IST, in English or Telugu. ₹2,999.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Questrial&family=Tiro+Devanagari+Sanskrit&display=swap">
@@ -871,7 +881,7 @@ canvas.gl { position: absolute; inset: 0; width: 100%; height: 100%; display: bl
 .cbatch__l { margin: var(--sc-5) 0 0; font-size: var(--sc-t-xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--sc-ink-soft); }
 .cbatch { list-style: none; margin: var(--sc-3) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-width: 34rem; }
 .cbatch li { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 6px 10px 6px 6px; border-radius: 999px; border: 1px solid var(--d-line); background: rgba(255,246,239,0.05); font-size: var(--sc-t-sm); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.cbatch li:first-child { border-color: rgba(242,166,90,0.55); background: rgba(242,166,90,0.1); }
+.cbatch li:nth-child(-n+2) { border-color: rgba(242,166,90,0.55); background: rgba(242,166,90,0.1); }
 .cbatch__ic { width: 26px; height: 26px; flex: none; border-radius: 50%; display: grid; place-items: center; color: var(--d-accent); background: rgba(242,166,90,0.12); }
 .cbatch__ic svg { width: 15px; height: 15px; }
 .close__center { position: absolute; z-index: 20; left: 72%; top: 50%; translate: -50% -50%; display: grid; justify-items: center; gap: var(--sc-3); text-align: center; }
@@ -1556,9 +1566,9 @@ document.addEventListener("DOMContentLoaded",function(){
       <p class="j-tag">Classical Hatha Yoga, structured by Sadhguru</p>
       <p class="j-sub">21 days, live, with certified Sadhguru Gurukulam teachers.</p>
       <div class="j-ctas"><a class="cta j-cta" id="jHeroCta" data-go="times" href="#times">Register now <b><span class="dp">₹2,999</span></b></a></div>
-      <div class="hero-times" aria-label="Daily at 3:30 am IST, in English or Telugu">
-          <div class="hero-times__top"><span class="hero-times__l" data-nozone>3:30 am &middot; 90 min &middot; English or Telugu</span><label class="tzmini"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="sr-only">Show times for</span><select id="tz2" aria-label="Show batch times for"></select></label></div>
-          <ul class="hero-pick" role="radiogroup" aria-label="Choose your language"><li class="on" role="radio" tabindex="0" aria-checked="true">3:30 <i>am</i> <span class="lang">English</span></li><li role="radio" tabindex="-1" aria-checked="false">3:30 <i>am</i> <span class="lang">Telugu</span></li></ul>
+      <div class="hero-times" aria-label="Daily at 3:30 am or 6:00 am IST, in English or Telugu">
+          <div class="hero-times__top"><span class="hero-times__l" data-nozone>3:30 or 6:00 am &middot; 90 min &middot; English or Telugu</span><label class="tzmini"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="sr-only">Show times for</span><select id="tz2" aria-label="Show batch times for"></select></label></div>
+          <ul class="hero-pick" role="radiogroup" aria-label="Choose your batch"><li class="on" role="radio" tabindex="0" aria-checked="true">3:30 <i>am</i> <span class="lang">English</span></li><li role="radio" tabindex="-1" aria-checked="false">3:30 <i>am</i> <span class="lang">Telugu</span></li><li role="radio" tabindex="-1" aria-checked="false">6:00 <i>am</i> <span class="lang">English</span></li><li role="radio" tabindex="-1" aria-checked="false">6:00 <i>am</i> <span class="lang">Telugu</span></li></ul>
         </div>
     </div>
     <div class="j-beat" data-sc-cue="0.5 1 0.12 0">
@@ -1603,13 +1613,14 @@ document.addEventListener("DOMContentLoaded",function(){
     <div data-sc-stage>
       <canvas class="gl" id="orbit" aria-hidden="true"></canvas>
       <div class="paths__copy">
-        <p class="label" data-sc-cue="0 1 0 0.04">One program, four paths</p>
-        <h2 class="sc-display" id="paths-h" data-sc-cue="0 1 0 0.04">Head, heart, hands and energy.</h2>
+        <p class="label" data-sc-cue="0 1 0 0.04">One program, five paths</p>
+        <h2 class="sc-display" id="paths-h" data-sc-cue="0 1 0 0.04">Head, heart, hands, energy and body.</h2>
         <div class="paths__list">
-          <div class="path" data-sc-cue="0 0.24 0 0.03"><h3>Gnana Yoga <span lang="sa">ज्ञान</span></h3><p>The yoga of the intellect. Seeing life clearly, as it is.</p></div>
-          <div class="path" data-sc-cue="0.26 0.49 0.03 0.03"><h3>Bhakti Yoga <span lang="sa">भक्ति</span></h3><p>The yoga of devotion. Turning emotion into a sweet longing.</p></div>
-          <div class="path" data-sc-cue="0.51 0.74 0.03 0.03"><h3>Karma Yoga <span lang="sa">कर्म</span></h3><p>The yoga of action, with Hatha Yoga as part of it. Doing what is needed with the body and mind, without entanglement.</p></div>
-          <div class="path" data-sc-cue="0.76 1 0.03 0.02"><h3>Kriya Yoga <span lang="sa">क्रिया</span></h3><p>The yoga of energy. Inner practices that work on your life force.</p></div>
+          <div class="path" data-sc-cue="0 0.19 0 0.03"><h3>Gnana Yoga <span lang="sa">ज्ञान</span></h3><p>Sadhguru&rsquo;s wisdom. Seeing life clearly, as it is.</p></div>
+          <div class="path" data-sc-cue="0.21 0.39 0.03 0.03"><h3>Bhakti Yoga <span lang="sa">भक्ति</span></h3><p>The Namaskar processes. Turning emotion into a sweet longing.</p></div>
+          <div class="path" data-sc-cue="0.41 0.59 0.03 0.03"><h3>Karma Yoga <span lang="sa">कर्म</span></h3><p>Daily sadhana. Doing what is needed with the body and mind, without entanglement.</p></div>
+          <div class="path" data-sc-cue="0.61 0.79 0.03 0.03"><h3>Kriya Yoga <span lang="sa">क्रिया</span></h3><p>Kriya meditations. Inner practices that work on your life force.</p></div>
+          <div class="path" data-sc-cue="0.81 1 0.03 0.02"><h3>Hatha Yoga <span lang="sa">हठ</span></h3><p>Classical Hatha Yoga. The yoga of the body, bringing it into balance.</p></div>
         </div>
       </div>
     </div>
@@ -1667,12 +1678,12 @@ document.addEventListener("DOMContentLoaded",function(){
   <section class="j-sec j-times" id="times">
     <div class="wrap j-center" data-sc-in>
       <p class="j-eyebrow">Choose your time</p>
-      <h2 class="j-h2">Brahma Muhurtam. Two languages.</h2>
-      <div class="dial j-dial"><svg id="dial" viewBox="-152 -152 304 304" role="img" aria-label="A 24-hour dial showing the 3:30 am batch"></svg></div>
+      <h2 class="j-h2">Rise in<br><span class="j-grad">Brahma Muhurtam.</span></h2><p class="j-sub"><span style="flex-basis:100%;text-align:center;color:#B6CCC4">Or with the first light.</span><span class="tchip moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.5a8 8 0 1 0 5 13.6A7 7 0 0 1 15.5 3.5z" fill="#C9D2FF"/><circle cx="6" cy="5" r="1" fill="#fff"/><circle cx="9.5" cy="2.8" r=".7" fill="#fff"/></svg><b>3:30 am</b></span><span class="tchip sun"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v1.6H3zM6.5 18a5.5 5.5 0 0 1 11 0z" fill="#7A2E0B"/><path d="M12 9.5V6.5M6.6 12 4.6 10M17.4 12l2-2" stroke="#7A2E0B" stroke-width="1.7" stroke-linecap="round"/></svg><b>6:00 am</b></span><span class="br"></span><span class="tchip lang">English</span><span class="tchip lang">తెలుగు Telugu</span></p>
+      <div class="dial j-dial"><svg id="dial" viewBox="-152 -152 304 304" role="img" aria-label="A 24-hour dial showing the 3:30 am and 6:00 am batches"></svg></div>
       <div class="hero-times j-times__box">
-        <div class="hero-times__top"><span class="hero-times__l">3:30 am &middot; 90 min &middot; IST</span></div>
-        <ul class="j-pills" role="radiogroup" aria-label="Choose your language"><li class="dawn-t on" role="radio" tabindex="0" aria-checked="true">3:30 <i>am</i> <span class="lang">English</span></li><li class="dawn-t" role="radio" tabindex="-1" aria-checked="false">3:30 <i>am</i> <span class="lang">Telugu</span></li></ul>
-        <a class="cta j-cta j-pick" id="jPick" href="#register"><span>Register for the <strong id="jPickT">English</strong> batch</span></a>
+        <div class="hero-times__top"><span class="hero-times__l">3:30 or 6:00 am &middot; 90 min &middot; IST</span></div>
+        <ul class="j-pills" role="radiogroup" aria-label="Choose your batch"><li class="dawn-t on" role="radio" tabindex="0" aria-checked="true">3:30 <i>am</i> <span class="lang">English</span></li><li class="dawn-t" role="radio" tabindex="-1" aria-checked="false">3:30 <i>am</i> <span class="lang">Telugu</span></li><li role="radio" tabindex="-1" aria-checked="false">6:00 <i>am</i> <span class="lang">English</span></li><li role="radio" tabindex="-1" aria-checked="false">6:00 <i>am</i> <span class="lang">Telugu</span></li></ul>
+        <a class="cta j-cta j-pick" id="jPick" href="#register"><span>Register for the <strong id="jPickT">English 3:30 am</strong> batch</span></a>
         <div class="tzpick j-tz"><label for="tz">Show times for</label><select id="tz"><option value="auto">Your time</option><option value="Asia/Kolkata">India · IST</option><option value="Asia/Dubai">UAE · Dubai</option><option value="Asia/Riyadh">Saudi Arabia · Riyadh</option><option value="Asia/Qatar">Qatar · Doha</option><option value="Europe/London">UK · London</option><option value="Europe/Berlin">Europe · Berlin, Paris</option><option value="America/New_York">USA East · New York</option><option value="America/Chicago">USA Central · Chicago</option><option value="America/Los_Angeles">USA West · Los Angeles</option><option value="America/Toronto">Canada · Toronto</option><option value="Asia/Singapore">Singapore · Malaysia</option><option value="Australia/Sydney">Australia · Sydney</option><option value="Pacific/Auckland">New Zealand · Auckland</option></select></div>
       </div>
     </div>
@@ -1685,9 +1696,9 @@ document.addEventListener("DOMContentLoaded",function(){
         <p class="sc-body" data-sc-in>Shudda Hathayoga has taught classical hatha yoga since 2017, with centres in Hyderabad, Nellore, Chittoor, Hosur and Kochi.</p>
       </div>
       <div class="people" data-sc-in data-sc-stagger="80">
-        <article class="person"><span class="seal" aria-hidden="true">TD</span><div><h3>Tejesha Dandu</h3><p class="role">Sadhguru Gurukulam Hathayoga Teacher</p></div><p class="bio">Completed Isha Hatha Yoga teacher training in 2018. Guides a practice that nurtures body, mind and spirit.</p></article>
-        <article class="person"><span class="seal" aria-hidden="true">JA</span><div><h3>Janavi Anand</h3><p class="role">Sadhguru Gurukulam Hathayoga Teacher</p></div><p class="bio">Certified Isha Hatha Yoga teacher since 2017, with two years of experience working at the Isha Yoga Center.</p></article>
-        <article class="person"><span class="seal" aria-hidden="true">SD</span><div><h3>Shivasara Dasaradhi</h3><p class="role">Sadhguru Gurukulam Hathayoga Teacher</p></div><p class="bio">Completed Isha Hatha Yoga teacher training in 2017. Brings a wealth of knowledge and experience to every class.</p></article>
+        <article class="person"><span class="seal" aria-hidden="true">01</span><div><h3>Certified</h3><p class="role">Classical Hatha Yoga Teachers</p></div><p class="bio">Every teacher is a Classical Hatha Yoga Teacher, certified by Sadhguru Gurukulam.</p></article>
+        <article class="person"><span class="seal" aria-hidden="true">02</span><div><h3>Experienced</h3><p class="role">Teaching since 2017</p></div><p class="bio">Years of in-person classes stand behind every online session.</p></article>
+        <article class="person"><span class="seal" aria-hidden="true">03</span><div><h3>With you, live</h3><p class="role">Every morning on Zoom</p></div><p class="bio">Your teacher sees you and gently corrects you towards the ideal posture, through all 21 days.</p></article>
       </div>
     </div>
   </section>
@@ -1721,10 +1732,12 @@ document.addEventListener("DOMContentLoaded",function(){
       <p class="j-eyebrow" data-b="cohort">The December batch</p>
       <p class="j-h2 j-offer__h">From new moon<br>to full moon.</p>
       <dl class="j-dates"><div><dt>Begins</dt><dd data-b="begins">Wednesday, 9 December 2026</dd></div><div><dt>Runs</dt><dd data-b="runs">21 days, to 29 December</dd></div></dl>
-      <p class="cbatch__l">One batch at 3:30 am &middot; choose your language &middot; IST</p>
+      <p class="cbatch__l">3:30 am or 6:00 am &middot; choose your language &middot; IST</p>
         <ul class="cbatch" aria-label="Choose your language">
           <li><span class="cbatch__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15.5 4.5a7.5 7.5 0 1 0 4 12.9A6.5 6.5 0 0 1 15.5 4.5z"/><path d="M19 4v3M17.5 5.5h3" stroke-linecap="round"/></svg></span><span>3:30 &ndash; 5:00 am &middot; English</span></li>
           <li><span class="cbatch__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15.5 4.5a7.5 7.5 0 1 0 4 12.9A6.5 6.5 0 0 1 15.5 4.5z"/><path d="M19 4v3M17.5 5.5h3" stroke-linecap="round"/></svg></span><span>3:30 &ndash; 5:00 am &middot; Telugu</span></li>
+          <li><span class="cbatch__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 17h16M7 17a5 5 0 0 1 10 0M12 7V5M6.3 9.8 5 8.5M17.7 9.8 19 8.5" stroke-linecap="round"/></svg></span><span>6:00 &ndash; 7:30 am &middot; English</span></li>
+          <li><span class="cbatch__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 17h16M7 17a5 5 0 0 1 10 0M12 7V5M6.3 9.8 5 8.5M17.7 9.8 19 8.5" stroke-linecap="round"/></svg></span><span>6:00 &ndash; 7:30 am &middot; Telugu</span></li>
         </ul>
       <ul class="j-incl">
         <li>Live daily sessions with a certified teacher</li>
@@ -1744,7 +1757,7 @@ document.addEventListener("DOMContentLoaded",function(){
   <section class="faq light j-faq" id="faq" aria-labelledby="faq-h">
     <div class="wrap j-faq__in">
       <div class="j-center"><p class="j-eyebrow">Questions</p><h2 class="j-h2" id="faq-h">Answered.</h2></div>
-      <div class="faq__list faq__topics"><div class="faq__col"><h3><span>01</span>About Dhriti</h3><details class="faq__q"><summary>Is this online? Where is the centre?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>Yes, the program is fully online. Classes are held live on Zoom, so you can join comfortably from your home.</p></div></details><details class="faq__q"><summary>New to yoga, or done Isha programs before?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>You are most welcome either way. If you are new, every practice is taught live, step by step, with gentle corrections towards the ideal posture. If you have practised before, this is a lovely way to bring your sadhana back.</p></div></details><details class="faq__q"><summary>What will I learn in the 21 days?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><ul><li>Simple yet powerful Isha Hatha Yoga practices</li><li>Guided meditations for peace, health and wellbeing</li><li>A simple Kriya Yoga practice</li><li>The yogic perspective on food, with tips suggested by Sadhguru</li><li>Daily guided sadhana, with Q&amp;A support for your doubts</li></ul></div></details><details class="faq__q"><summary>What language is it in?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>You choose: there is an English batch and a Telugu batch, both at 3:30 am IST. Our teachers keep it simple and clear, so it is easy to follow.</p></div></details><details class="faq__q"><summary>Who are you, and who are the teachers?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>We are Shudda Hathayoga. We have been teaching Classical Hatha Yoga since 2017, with centres in Hyderabad, Nellore, Chittoor, Hosur and Kochi. All our teachers are certified by Sadhguru Gurukulam, Isha Foundation.</p></div></details></div><div class="faq__col"><h3><span>02</span>Practice &amp; attendance</h3><details class="faq__q"><summary>Will you teach Surya Kriya, Yogasanas or Angamardana?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>Thank you for asking. As per Sadhguru's guidance, these practices are taught only in person, so they are not part of this online program.</p><p>In Dhriti, you will learn the practices that are right to learn online: Yoga Namaskar, Kriya Yoga, guided meditations and daily sadhana.</p><p>If you have already learnt them at the ashram, you are welcome to a one-on-one Zoom session with our teacher to clear any doubts. To learn them in person, please see our <a href="https://www.shuddahathayoga.com/personal-classes" target="_top">personal classes</a>.</p></div></details><details class="faq__q"><summary>When does it start? Which language?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>The batch begins on <b data-b="begins">Thursday, 7 January 2027</b> and runs for 21 days. Sessions are live every day at 3:30 &ndash; 5:00 am IST, in Brahma Muhurtam, 90 minutes each.</p><p>The January cohort has two batches, one in English and one in Telugu, both at 3:30 am IST.</p></div></details><details class="faq__q"><summary>What if I miss a day, or can only start late?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>We kindly request you to attend every session, as daily practice is what helps it truly settle in.</p><p>That said, we understand that life happens. If you miss a session or start a day late, our Sadhana Support team will send you the recording and help you catch up, so you don't miss anything.</p></div></details><details class="faq__q"><summary>Do I get a certificate?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>Dhriti is a sadhana program rather than a teacher training, so a teaching certificate is not provided. You will receive a certificate of participation, showing your attendance.</p></div></details><a class="faq__ask" href="https://wa.me/918296664213?text=Namaskaram%21%20I%27m%20on%20the%20Dhriti%20page%20and%20would%20like%20to%20know%20more." target="_blank" rel="noopener"><span>Still have a question?<small>WhatsApp us on 8296664213</small></span><i aria-hidden="true">&rarr;</i></a></div><div class="faq__col"><h3><span>03</span>Joining &amp; payment</h3><details class="faq__q"><summary>Can I join from outside India, or sign up family abroad?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>Yes, of course. Please choose your country under "Show times for" to see the batch timings in your local time. You can pay the fee with any international Visa or Mastercard, and your bank will convert it for you.</p><p>You are also welcome to register on behalf of family members living abroad.</p></div></details><details class="faq__q"><summary>I've paid. What happens now?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>Thank you for registering. Your place is confirmed on screen as soon as the payment goes through. Right away, we email you your batch, start date and Zoom link (please check your spam folder too). For any help, WhatsApp us on +91 82966 64213, and our Sadhana Support team will be with you through all 21 days.</p><p>Kindly reply "Yes, I'll attend" to that email to confirm, and we look forward to seeing you in class.</p></div></details><details class="faq__q"><summary>How much does it cost, and how do I pay?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>The fee is <b>₹2,999</b> for all 21 days. You can pay securely through Razorpay by UPI (Google Pay, PhonePe, Paytm), debit or credit card, netbanking or wallet.</p><p>If Dhriti is not right for you, tell us within the first 3 days of the program (7&ndash;9 January 2027) and we will refund the full fee.</p></div></details><details class="faq__q"><summary>I have a health condition. Can I still join?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>Yes, you are welcome to join. Please mention your health condition in the registration form, so your teacher can adapt the practices safely for you.</p><p>If you are unsure, please feel free to WhatsApp us before registering. We will be happy to guide you.</p></div></details><details class="faq__q"><summary>My payment failed but money was deducted.<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>We are sorry for the trouble. If money was deducted but the payment did not complete, it will be refunded to your account automatically, usually within 5 to 7 days.</p><p>For any help, please call or WhatsApp us on <b>8296664213</b>. We will be glad to assist you.</p></div></details></div></div>
+      <div class="faq__list faq__topics"><div class="faq__col"><h3><span>01</span>About Dhriti</h3><details class="faq__q"><summary>Is this online? Where is the centre?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>Yes, the program is fully online. Classes are held live on Zoom, so you can join comfortably from your home.</p></div></details><details class="faq__q"><summary>New to yoga, or done Isha programs before?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>You are most welcome either way. If you are new, every practice is taught live, step by step, with gentle corrections towards the ideal posture. If you have practised before, this is a lovely way to bring your sadhana back.</p></div></details><details class="faq__q"><summary>What will I learn in the 21 days?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><ul><li>Simple yet powerful Classical Hatha Yoga practices</li><li>Guided meditations for peace, health and wellbeing</li><li>A simple Kriya Yoga practice</li><li>The yogic perspective on food, with tips suggested by Sadhguru</li><li>Daily guided sadhana, with Q&amp;A support for your doubts</li></ul></div></details><details class="faq__q"><summary>What language is it in?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>You choose: there are English and Telugu batches, each at 3:30 am or 6:00 am IST. Our teachers keep it simple and clear, so it is easy to follow.</p></div></details><details class="faq__q"><summary>Who are you, and who are the teachers?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>We are Shudda Hathayoga. We have been teaching Classical Hatha Yoga since 2017, with centres in Hyderabad, Nellore, Chittoor, Hosur and Kochi. All our teachers are certified by Sadhguru Gurukulam, Isha Foundation.</p></div></details></div><div class="faq__col"><h3><span>02</span>Practice &amp; attendance</h3><details class="faq__q"><summary>Will you teach Surya Kriya, Yogasanas or Angamardana?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>Thank you for asking. As per Sadhguru's guidance, these practices are taught only in person, so they are not part of this online program.</p><p>In Dhriti, you will learn the practices that are right to learn online: Yoga Namaskar, Kriya Yoga, guided meditations and daily sadhana.</p><p>If you have already learnt them at the ashram, you are welcome to a one-on-one Zoom session with our teacher to clear any doubts. To learn them in person, please see our <a href="https://www.shuddahathayoga.com/personal-classes" target="_top">personal classes</a>.</p></div></details><details class="faq__q"><summary>When does it start? Which language?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>The batch begins on <b data-b="begins">Thursday, 7 January 2027</b> and runs for 21 days. Sessions are live every day for 90 minutes: 3:30 &ndash; 5:00 am IST, in Brahma Muhurtam, or 6:00 &ndash; 7:30 am IST.</p><p>The January cohort has four batches: English and Telugu, each at 3:30 am or 6:00 am IST.</p></div></details><details class="faq__q"><summary>What if I miss a day, or can only start late?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>We kindly request you to attend every session, as daily practice is what helps it truly settle in.</p><p>That said, we understand that life happens. If you miss a session or start a day late, our Sadhana Support team will send you the recording and help you catch up, so you don't miss anything.</p></div></details><details class="faq__q"><summary>Do I get a certificate?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>Dhriti is a sadhana program rather than a teacher training, so a teaching certificate is not provided. If you attend at least 15 of the 21 live sessions, you receive a certificate of completion with your Sadhana Journal summary.</p></div></details><a class="faq__ask" href="https://wa.me/918296664213?text=Namaskaram%21%20I%27m%20on%20the%20Dhriti%20page%20and%20would%20like%20to%20know%20more." target="_blank" rel="noopener"><span>Still have a question?<small>WhatsApp us on 8296664213</small></span><i aria-hidden="true">&rarr;</i></a></div><div class="faq__col"><h3><span>03</span>Joining &amp; payment</h3><details class="faq__q"><summary>Can I join from outside India, or sign up family abroad?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>Yes, of course. Please choose your country under "Show times for" to see the batch timings in your local time. You can pay the fee with any international Visa or Mastercard, and your bank will convert it for you.</p><p>You are also welcome to register on behalf of family members living abroad.</p></div></details><details class="faq__q"><summary>I've paid. What happens now?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>Thank you for registering. Your place is confirmed on screen as soon as the payment goes through. Right away, we email you your batch, start date and Zoom link (please check your spam folder too). For any help, WhatsApp us on +91 82966 64213, and our Sadhana Support team will be with you through all 21 days.</p><p>Kindly reply "Yes, I'll attend" to that email to confirm, and we look forward to seeing you in class.</p></div></details><details class="faq__q"><summary>How much does it cost, and how do I pay?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>The fee is <b>₹2,999</b> for all 21 days. You can pay securely through Razorpay by UPI (Google Pay, PhonePe, Paytm), debit or credit card, netbanking or wallet.</p><p>If Dhriti is not right for you, tell us within the first 3 days of the program (7&ndash;9 January 2027) and we will refund the full fee.</p></div></details><details class="faq__q"><summary>I have a health condition. Can I still join?<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>Yes, you are welcome to join. Please mention your health condition in the registration form, so your teacher can adapt the practices safely for you.</p><p>If you are unsure, please feel free to WhatsApp us before registering. We will be happy to guide you.</p></div></details><details class="faq__q"><summary>My payment failed but money was deducted.<i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i></summary><div class="faq__a"><p>We are sorry for the trouble. If money was deducted but the payment did not complete, it will be refunded to your account automatically, usually within 5 to 7 days.</p><p>For any help, please call or WhatsApp us on <b>8296664213</b>. We will be glad to assist you.</p></div></details></div></div>
       <p class="j-small j-center">Anything else? <a href="https://wa.me/918296664213?text=Namaskaram%21%20I%27m%20on%20the%20Dhriti%20page%20and%20would%20like%20to%20know%20more." target="_blank" rel="noopener">WhatsApp us on 8296664213</a></p>
     </div>
   </section>
@@ -1770,23 +1783,25 @@ document.addEventListener("DOMContentLoaded",function(){
       <details class="about">
         <summary>Program details</summary>
         <ol>
-          <li><b>Powerful yogic practices.</b> Learn and experience simple, yet powerful Isha Hatha Yoga practices.</li>
+          <li><b>Powerful yogic practices.</b> Learn and experience simple, yet powerful Classical Hatha Yoga practices.</li>
           <li><b>Meditations.</b> Powerful guided meditations for peace, health, success, love and overall wellbeing.</li>
           <li><b>Kriya Yoga.</b> Learn a simple Kriya Yoga practice.</li>
           <li><b>Yogic perspective on food.</b> Yogic insights and tips on food suggested by Sadhguru.</li>
           <li><b>Guided sadhana and practice correction.</b> Daily guided sessions with a Hatha Yoga teacher, with corrections toward the ideal posture.</li>
           <li><b>Q&amp;A support.</b> Clarify your doubts and ask questions.</li>
         </ol>
-        <p>Format: 21 days, live every day at 3:30 am IST (Brahma Muhurtam), taught in English or Telugu.</p>
+        <p>Format: 21 days, live every day at 3:30 am IST (Brahma Muhurtam) or 6:00 am IST, taught in English or Telugu.</p>
       </details>
       <section class="sec">
         <h3 class="sec__h"><span>1</span>Choose your batch</h3>
-        <p class="f" id="lb-batch">Which language would you like to be taught in? (3:30 am IST) <span class="req">*</span></p>
+        <p class="f" id="lb-batch">Choose your batch: language and time (IST) <span class="req">*</span></p>
         <div class="bts" id="f-batch" role="radiogroup" aria-labelledby="lb-batch">
           <label class="bt"><input type="radio" name="entry.167813074" value="Dhriti Online Program | English | 3.30 am - 5.00 am | IST"><span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.5a8 8 0 1 0 5 13.6A7 7 0 0 1 15.5 3.5z" fill="currentColor"/><circle cx="6" cy="5" r="1" fill="currentColor"/><circle cx="9.5" cy="2.8" r=".7" fill="currentColor"/></svg></i><small>English</small><b>3:30 – 5:00 am</b></span></label>
           <label class="bt"><input type="radio" name="entry.167813074" value="Dhriti Online Program | Telugu | 3.30 am - 5.00 am | IST"><span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.5a8 8 0 1 0 5 13.6A7 7 0 0 1 15.5 3.5z" fill="currentColor"/><circle cx="6" cy="5" r="1" fill="currentColor"/><circle cx="9.5" cy="2.8" r=".7" fill="currentColor"/></svg></i><small>Telugu</small><b>3:30 – 5:00 am</b></span></label>
-        </div><p class="err" data-err="batch" hidden>Please choose English or Telugu.</p>
-        <p class="hint" id="bt-hint">Both batches run at 3:30 – 5:00 am IST.</p>
+          <label class="bt"><input type="radio" name="entry.167813074" value="Dhriti Online Program | English | 6.00 am - 7.30 am | IST"><span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v1.6H3zM6.5 18a5.5 5.5 0 0 1 11 0z" fill="currentColor"/><path d="M12 9.5V6.5M6.6 12 4.6 10M17.4 12l2-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i><small>English</small><b>6:00 – 7:30 am</b></span></label>
+          <label class="bt"><input type="radio" name="entry.167813074" value="Dhriti Online Program | Telugu | 6.00 am - 7.30 am | IST"><span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v1.6H3zM6.5 18a5.5 5.5 0 0 1 11 0z" fill="currentColor"/><path d="M12 9.5V6.5M6.6 12 4.6 10M17.4 12l2-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></i><small>Telugu</small><b>6:00 – 7:30 am</b></span></label>
+        </div><p class="err" data-err="batch" hidden>Please choose a batch.</p>
+        <p class="hint" id="bt-hint">Times are in IST. 3:30 am is Brahma Muhurtam.</p>
         <div class="prog"><input type="radio" name="entry.1673622224" value="21 Days" checked hidden><span>Program</span><b data-b="prog">21 Days &middot; 9 to 29 December 2026 &middot; Live online</b></div>
       </section>
       <section class="sec">
@@ -3594,8 +3609,8 @@ fit();var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout
 
   /* ---------- time zones: show batch times in the visitor's own time ---------- */
   (function timeZones() {
-    var B = [[3, 30, 5, 0], [3, 30, 5, 0]], LANG = ["English", "Telugu"];
-    var IST_TXT = ["3:30 – 5:00 am", "3:30 – 5:00 am"];
+    var B = [[3, 30, 5, 0], [3, 30, 5, 0], [6, 0, 7, 30], [6, 0, 7, 30]], LANG = ["English", "Telugu", "English", "Telugu"];
+    var IST_TXT = ["3:30 – 5:00 am", "3:30 – 5:00 am", "6:00 – 7:30 am", "6:00 – 7:30 am"];
     var sel = document.getElementById("tz"); if (!sel || !window.Intl) return;
     var ABBR = { "Asia/Kolkata": ["IST"], "Asia/Dubai": ["GST"], "Asia/Riyadh": ["AST"], "Asia/Qatar": ["AST"], "Asia/Singapore": ["SGT"],
       "Europe/London": ["GMT", "BST"], "Europe/Berlin": ["CET", "CEST"], "America/New_York": ["EST", "EDT"], "America/Toronto": ["EST", "EDT"],
@@ -3643,7 +3658,7 @@ fit();var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout
       });
       pills.forEach(function (li, i) {
         if (ist) { li.innerHTML = orig.pills[i]; return; }
-        var r = range(i % 2, tz); li.innerHTML = r.a.t + " <i>" + r.a.ap + "</i> <span class=\"lang\">" + LANG[i % 2] + "</span>" + (r.tag ? '<span class="daytag">' + (r.shift < 0 ? "−1d" : "+1d") + "</span>" : "");
+        var r = range(i % 4, tz); li.innerHTML = r.a.t + " <i>" + r.a.ap + "</i> <span class=\"lang\">" + LANG[i % 4] + "</span>" + (r.tag ? '<span class="daytag">' + (r.shift < 0 ? "−1d" : "+1d") + "</span>" : "");
       });
       chips.forEach(function (c, i) { var r = ist ? null : range(i, tz); c.innerHTML = (ist ? IST_TXT[i] : r.txt + tag(r.tag)) + " &middot; " + LANG[i]; });
       bts.forEach(function (b, i) {
@@ -3651,9 +3666,9 @@ fit();var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout
         b.innerHTML = ist ? IST_TXT[i] : r.txt + tag(r.tag);
         if (!ist) { if (!extra) { extra = document.createElement("em"); extra.className = "bt__ist"; lab.appendChild(extra); } extra.textContent = IST_TXT[i] + " IST"; } else if (extra) extra.remove();
       });
-      if (heroL) { var hl = ist ? "3:30 am &middot; 90 min &middot; IST" : "90 min &middot; " + name; [].forEach.call(document.querySelectorAll(".hero-times__l"), function (x) { x.innerHTML = x.hasAttribute("data-nozone") ? "3:30 am &middot; 90 min &middot; English or Telugu" : hl; }); }
-      if (cbL) cbL.innerHTML = "One batch at 3:30 am IST &middot; choose your language" + (ist ? "" : " &middot; " + name);
-      if (hint) hint.textContent = ist ? "Both batches run at 3:30 – 5:00 am IST." : "Times shown in " + name + ", with IST below.";
+      if (heroL) { var hl = ist ? "3:30 or 6:00 am &middot; 90 min &middot; IST" : "90 min &middot; " + name; [].forEach.call(document.querySelectorAll(".hero-times__l"), function (x) { x.innerHTML = x.hasAttribute("data-nozone") ? "3:30 or 6:00 am &middot; 90 min &middot; English or Telugu" : hl; }); }
+      if (cbL) cbL.innerHTML = "3:30 am or 6:00 am IST &middot; choose your language" + (ist ? "" : " &middot; " + name);
+      if (hint) hint.textContent = ist ? "Times are in IST. 3:30 am is Brahma Muhurtam." : "Times shown in " + name + ", with IST below.";
       window.__tzNow = [tz, ist ? "IST" : name]; if (window.__dialTZ) window.__dialTZ(tz, ist ? "IST" : name);
     }
     var sel2 = document.getElementById("tz2");
@@ -3784,10 +3799,10 @@ fit();var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout
     }
   }
 
-  /* ---------- 4 · the four-path orbit ---------- */
+  /* ---------- 4 · the five-path orbit ---------- */
   var O = makeCanvas("orbit"), paths = document.querySelector(".paths");
   var NODES = [
-    { n: "Gnana", c: PAL.nodes[0] }, { n: "Bhakti", c: PAL.nodes[1] }, { n: "Karma", c: PAL.nodes[2] }, { n: "Kriya", c: PAL.nodes[3] }
+    { n: "Gnana", c: PAL.nodes[0] }, { n: "Bhakti", c: PAL.nodes[1] }, { n: "Karma", c: PAL.nodes[2] }, { n: "Kriya", c: PAL.nodes[3] }, { n: "Hatha", c: [120, 200, 160] }
   ];
   function drawOrbit(t) {
     if (!O) return; var ctx = O.ctx, W = O.w, H = O.h; ctx.clearRect(0, 0, W, H);
@@ -3799,8 +3814,8 @@ fit();var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout
       if (pc && (!O.cbAt || t - O.cbAt > 500 || O.cbH !== H)) { var r1 = pc.getBoundingClientRect(), r2 = O.c.getBoundingClientRect(); O.cb = r1.bottom - r2.top + 20; O.cbAt = t; O.cbH = H; }
       if (O.cb && O.cb < H * 0.82) { var room = H - O.cb; S = Math.min(S, room * 0.34); cy = O.cb + room * 0.52; }
     }
-    var active = clamp(Math.floor(p * 4), 0, 3);
-    var spin = -clamp(p * 4 - 0.5, 0, 3) * (6.283 / 4) - (reduce ? 0 : t * 0.00005), tilt = 0.38;
+    var active = clamp(Math.floor(p * 5), 0, 4);
+    var spin = -clamp(p * 5 - 0.5, 0, 4) * (6.283 / 5) - (reduce ? 0 : t * 0.00005), tilt = 0.38;
     function proj(q) { var a = rotX(q, tilt); var d = 3 / (3 + a[2]); return [cx + a[0] * S * d, cy - a[1] * S * d, a[2], d]; }
     /* core */
     var core = ctx.createRadialGradient(cx, cy, 0, cx, cy, S * 0.55);
@@ -3808,7 +3823,7 @@ fit();var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout
     ctx.fillStyle = core; ctx.beginPath(); ctx.arc(cx, cy, S * 0.55, 0, 6.283); ctx.fill();
     /* orbit rings */
     for (var k = 0; k < 3; k++) { ctx.beginPath(); for (var a = 0; a <= 90; a++) { var an = a / 90 * 6.283, pt = proj(rotZ([Math.cos(an) * (0.9 + k * 0.28), 0, Math.sin(an) * (0.9 + k * 0.28)], k * 0.18 - 0.18)); a ? ctx.lineTo(pt[0], pt[1]) : ctx.moveTo(pt[0], pt[1]); } ctx.strokeStyle = "rgba(" + PAL.lineRGB + "," + (0.18 - k * 0.04) + ")"; ctx.lineWidth = 1; ctx.stroke(); }
-    var items = NODES.map(function (nd, i) { var an = i / 4 * 6.283 + spin - Math.PI / 2; var pt = proj([Math.cos(an) * 1.18, 0, Math.sin(an) * 1.18]); return { nd: nd, i: i, pt: pt }; });
+    var items = NODES.map(function (nd, i) { var an = i / 5 * 6.283 + spin - Math.PI / 2; var pt = proj([Math.cos(an) * 1.18, 0, Math.sin(an) * 1.18]); return { nd: nd, i: i, pt: pt }; });
     items.sort(function (a, b) { return b.pt[2] - a.pt[2]; });
     items.forEach(function (it) {
       var on = it.i === active, R = S * (on ? 0.13 : 0.085) * it.pt[3], c = it.nd.c;
@@ -3913,7 +3928,9 @@ fit();var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout
     function arc(h0, h1, r) { var a = pt(h0, r), b = pt(h1, r), big = (h1 - h0) > 12 ? 1 : 0; return "M" + a[0] + " " + a[1] + " A" + r + " " + r + " 0 " + big + " 1 " + b[0] + " " + b[1]; }
     var B = [
       { h0: 3.5, h1: 5, t: "3:30 am", e: "5:00 am", tag: "English" },
-      { h0: 3.5, h1: 5, t: "3:30 am", e: "5:00 am", tag: "Telugu" }
+      { h0: 3.5, h1: 5, t: "3:30 am", e: "5:00 am", tag: "Telugu" },
+      { h0: 6, h1: 7.5, t: "6:00 am", e: "7:30 am", tag: "English" },
+      { h0: 6, h1: 7.5, t: "6:00 am", e: "7:30 am", tag: "Telugu" }
     ];
     var defs = el("defs", {}), lg = el("linearGradient", { id: "dayg", x1: "0", y1: "1", x2: "0", y2: "0" }, defs);
     el("stop", { offset: "0", "stop-color": D.bg0 }, lg); el("stop", { offset: "1", "stop-color": D.bg1 }, lg);
@@ -3955,7 +3972,7 @@ fit();var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout
         arcs[i].setAttribute("d", arc(b.h0, b.h1, R)); });
       var c = cur < 0 ? 0 : cur; cur = -1; setActive(c);
     };
-    window.__dialHour = function (i) { return B[i].h0; }; window.__dialLabel = function (i) { return B[i].tag; };
+    window.__dialHour = function (i) { return B[i].h0; }; window.__dialLabel = function (i) { return B[i].tag + " " + O[i].t; };
     window.__dialSet = function (i) { setActive(i); }; window.__dialHold = function (v) { hold = v; if (!v) lastSwitch = performance.now(); };
     window.__dialLock = function () { locked = true; }; window.__dialLocked = function () { return locked; };
     function setActive(i) {
@@ -4163,10 +4180,10 @@ fit();var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout
     var hand = svg.querySelector(".jhand"), core = svg.querySelector(".jhand-core"), halo = svg.querySelector(".jhand-halo");
     var starG = document.createElementNS(NS, "g"); svg.insertBefore(starG, svg.children[2] || null);
     for (var k = 0; k < 26; k++) { var a = Math.random() * 6.283, r = 70 + Math.random() * 46, c = document.createElementNS(NS, "circle"); c.setAttribute("cx", Math.cos(a) * r); c.setAttribute("cy", Math.sin(a) * r); c.setAttribute("r", Math.random() * 0.9 + 0.4); c.setAttribute("fill", "#FFF6EF"); c.setAttribute("class", "jsky-star"); c.style.opacity = 0; starG.appendChild(c); }
-    var labels = ["English", "Telugu"], chosen = 0, holdT = 0;
+    var labels = ["English 3:30 am", "Telugu 3:30 am", "English 6:00 am", "Telugu 6:00 am"], chosen = 0, holdT = 0;
     window.__dialOn = function (i) {
       chosen = i;
-      var hh = window.__dialHour ? window.__dialHour(i) % 24 : [3.5, 3.5][i], k = hh < 5 || hh >= 20 ? 0 : hh < 7 ? 1 : hh < 15 ? 2 : hh < 17.5 ? 3 : 4;
+      var hh = window.__dialHour ? window.__dialHour(i) % 24 : [3.5, 3.5, 6, 6][i], k = hh < 5 || hh >= 20 ? 0 : hh < 7 ? 1 : hh < 15 ? 2 : hh < 17.5 ? 3 : 4;
       if (stops.length > 1) { stops[0].setAttribute("stop-color", SKY[k][0]); stops[1].setAttribute("stop-color", SKY[k][1]); }
       [].forEach.call(starG.children, function (st) { st.style.opacity = k === 0 ? (0.35 + Math.random() * 0.6) : 0; });
       if (core) { core.setAttribute("fill", BODY[k][0]); core.setAttribute("r", k === 0 ? 7 : 5.5); }
