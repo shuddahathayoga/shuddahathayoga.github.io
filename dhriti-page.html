@@ -1603,13 +1603,14 @@ document.addEventListener("DOMContentLoaded",function(){
     <div data-sc-stage>
       <canvas class="gl" id="orbit" aria-hidden="true"></canvas>
       <div class="paths__copy">
-        <p class="label" data-sc-cue="0 1 0 0.04">One program, four paths</p>
-        <h2 class="sc-display" id="paths-h" data-sc-cue="0 1 0 0.04">Head, heart, hands and energy.</h2>
+        <p class="label" data-sc-cue="0 1 0 0.04">One program, five paths</p>
+        <h2 class="sc-display" id="paths-h" data-sc-cue="0 1 0 0.04">Head, heart, hands, energy and body.</h2>
         <div class="paths__list">
-          <div class="path" data-sc-cue="0 0.24 0 0.03"><h3>Gnana Yoga <span lang="sa">ज्ञान</span></h3><p>The yoga of the intellect. Seeing life clearly, as it is.</p></div>
-          <div class="path" data-sc-cue="0.26 0.49 0.03 0.03"><h3>Bhakti Yoga <span lang="sa">भक्ति</span></h3><p>The yoga of devotion. Turning emotion into a sweet longing.</p></div>
-          <div class="path" data-sc-cue="0.51 0.74 0.03 0.03"><h3>Karma Yoga <span lang="sa">कर्म</span></h3><p>The yoga of action, with Hatha Yoga as part of it. Doing what is needed with the body and mind, without entanglement.</p></div>
-          <div class="path" data-sc-cue="0.76 1 0.03 0.02"><h3>Kriya Yoga <span lang="sa">क्रिया</span></h3><p>The yoga of energy. Inner practices that work on your life force.</p></div>
+          <div class="path" data-sc-cue="0 0.19 0 0.03"><h3>Gnana Yoga <span lang="sa">ज्ञान</span></h3><p>Sadhguru&rsquo;s wisdom. Seeing life clearly, as it is.</p></div>
+          <div class="path" data-sc-cue="0.21 0.39 0.03 0.03"><h3>Bhakti Yoga <span lang="sa">भक्ति</span></h3><p>The Namaskar processes. Turning emotion into a sweet longing.</p></div>
+          <div class="path" data-sc-cue="0.41 0.59 0.03 0.03"><h3>Karma Yoga <span lang="sa">कर्म</span></h3><p>Daily sadhana. Doing what is needed with the body and mind, without entanglement.</p></div>
+          <div class="path" data-sc-cue="0.61 0.79 0.03 0.03"><h3>Kriya Yoga <span lang="sa">क्रिया</span></h3><p>Kriya meditations. Inner practices that work on your life force.</p></div>
+          <div class="path" data-sc-cue="0.81 1 0.03 0.02"><h3>Hatha Yoga <span lang="sa">हठ</span></h3><p>Classical Hatha Yoga. The yoga of the body, bringing it into balance.</p></div>
         </div>
       </div>
     </div>
@@ -3788,10 +3789,10 @@ fit();var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout
     }
   }
 
-  /* ---------- 4 · the four-path orbit ---------- */
+  /* ---------- 4 · the five-path orbit ---------- */
   var O = makeCanvas("orbit"), paths = document.querySelector(".paths");
   var NODES = [
-    { n: "Gnana", c: PAL.nodes[0] }, { n: "Bhakti", c: PAL.nodes[1] }, { n: "Karma", c: PAL.nodes[2] }, { n: "Kriya", c: PAL.nodes[3] }
+    { n: "Gnana", c: PAL.nodes[0] }, { n: "Bhakti", c: PAL.nodes[1] }, { n: "Karma", c: PAL.nodes[2] }, { n: "Kriya", c: PAL.nodes[3] }, { n: "Hatha", c: [120, 200, 160] }
   ];
   function drawOrbit(t) {
     if (!O) return; var ctx = O.ctx, W = O.w, H = O.h; ctx.clearRect(0, 0, W, H);
@@ -3803,8 +3804,8 @@ fit();var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout
       if (pc && (!O.cbAt || t - O.cbAt > 500 || O.cbH !== H)) { var r1 = pc.getBoundingClientRect(), r2 = O.c.getBoundingClientRect(); O.cb = r1.bottom - r2.top + 20; O.cbAt = t; O.cbH = H; }
       if (O.cb && O.cb < H * 0.82) { var room = H - O.cb; S = Math.min(S, room * 0.34); cy = O.cb + room * 0.52; }
     }
-    var active = clamp(Math.floor(p * 4), 0, 3);
-    var spin = -clamp(p * 4 - 0.5, 0, 3) * (6.283 / 4) - (reduce ? 0 : t * 0.00005), tilt = 0.38;
+    var active = clamp(Math.floor(p * 5), 0, 4);
+    var spin = -clamp(p * 5 - 0.5, 0, 4) * (6.283 / 5) - (reduce ? 0 : t * 0.00005), tilt = 0.38;
     function proj(q) { var a = rotX(q, tilt); var d = 3 / (3 + a[2]); return [cx + a[0] * S * d, cy - a[1] * S * d, a[2], d]; }
     /* core */
     var core = ctx.createRadialGradient(cx, cy, 0, cx, cy, S * 0.55);
@@ -3812,7 +3813,7 @@ fit();var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout
     ctx.fillStyle = core; ctx.beginPath(); ctx.arc(cx, cy, S * 0.55, 0, 6.283); ctx.fill();
     /* orbit rings */
     for (var k = 0; k < 3; k++) { ctx.beginPath(); for (var a = 0; a <= 90; a++) { var an = a / 90 * 6.283, pt = proj(rotZ([Math.cos(an) * (0.9 + k * 0.28), 0, Math.sin(an) * (0.9 + k * 0.28)], k * 0.18 - 0.18)); a ? ctx.lineTo(pt[0], pt[1]) : ctx.moveTo(pt[0], pt[1]); } ctx.strokeStyle = "rgba(" + PAL.lineRGB + "," + (0.18 - k * 0.04) + ")"; ctx.lineWidth = 1; ctx.stroke(); }
-    var items = NODES.map(function (nd, i) { var an = i / 4 * 6.283 + spin - Math.PI / 2; var pt = proj([Math.cos(an) * 1.18, 0, Math.sin(an) * 1.18]); return { nd: nd, i: i, pt: pt }; });
+    var items = NODES.map(function (nd, i) { var an = i / 5 * 6.283 + spin - Math.PI / 2; var pt = proj([Math.cos(an) * 1.18, 0, Math.sin(an) * 1.18]); return { nd: nd, i: i, pt: pt }; });
     items.sort(function (a, b) { return b.pt[2] - a.pt[2]; });
     items.forEach(function (it) {
       var on = it.i === active, R = S * (on ? 0.13 : 0.085) * it.pt[3], c = it.nd.c;
