@@ -1136,6 +1136,9 @@ canvas.gl { position: absolute; inset: 0; width: 100%; height: 100%; display: bl
 .j-sub { margin: 1.1rem auto 0; max-width: 34rem; font-size: clamp(1.05rem, 0.9rem + 0.6vw, 1.35rem); line-height: 1.5; color: var(--d-mid); }
 .j-lead { margin: 1.25rem auto 0; max-width: 36rem; font-size: clamp(1.05rem, 0.92rem + 0.5vw, 1.3rem); line-height: 1.55; color: var(--d-mid); }
 .j-small { margin: 1rem auto 0; font-size: var(--sc-t-sm); color: var(--d-soft); }
+.j-refund { margin: 0.85rem auto 0; font-size: var(--sc-t-sm); line-height: 1.4; color: var(--d-ink); text-align: inherit; }
+.j-refund + .j-small { margin-top: 0.35rem; }
+.j-hero__copy .j-refund + .hero-times { margin-top: 0.9rem; }
 .j-small a { color: var(--d-accent); }
 .j-sec { padding-block: var(--j-gap); }
 .j-pill { margin: 0; white-space: nowrap; display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.45rem 1rem; border-radius: 999px; border: 1px solid rgba(242,166,90,0.55); color: var(--d-accent); font-size: var(--sc-t-xs); letter-spacing: 0.14em; text-transform: uppercase; }
@@ -1566,6 +1569,7 @@ document.addEventListener("DOMContentLoaded",function(){
       <p class="j-tag">Classical Hatha Yoga Structured by Sadhguru</p>
       <p class="j-sub">21 రోజులు, లైవ్‌గా, సద్గురు గురుకులం సర్టిఫైడ్ టీచర్లతో.</p>
       <div class="j-ctas"><a class="cta j-cta" id="jHeroCta" data-go="times" href="#times">ఇప్పుడే నమోదు చేసుకోండి <b><span class="dp">₹2,999</span></b></a></div>
+      <p class="j-refund">జనవరి 9 వరకు రద్దు చేసుకుంటే పూర్తి రీఫండ్</p>
       <div class="hero-times" aria-label="ప్రతిరోజూ తెల్లవారుజామున 3:30కి లేదా ఉదయం 6:00కి (IST), తెలుగు లేదా ఇంగ్లీష్‌లో">
           <div class="hero-times__top"><span class="hero-times__l" data-nozone>తెల్లవారుజామున 3:30 లేదా ఉదయం 6:00 · 90 నిమిషాలు</span><label class="tzmini"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="sr-only">సమయాలు చూపించు:</span><select id="tz2" aria-label="బ్యాచ్ సమయాలు చూపించు"></select></label></div>
           <ul class="hero-pick" role="radiogroup" aria-label="మీ బ్యాచ్ ఎంచుకోండి"><li class="on" role="radio" tabindex="0" aria-checked="true">3:30 <i>am</i> <span class="lang">ఇంగ్లీష్</span></li><li role="radio" tabindex="-1" aria-checked="false">3:30 <i>am</i> <span class="lang">తెలుగు</span></li><li role="radio" tabindex="-1" aria-checked="false">6:00 <i>am</i> <span class="lang">ఇంగ్లీష్</span></li><li role="radio" tabindex="-1" aria-checked="false">6:00 <i>am</i> <span class="lang">తెలుగు</span></li></ul>
@@ -1668,7 +1672,7 @@ document.addEventListener("DOMContentLoaded",function(){
         <h2 class="sc-display" id="fit-h">21 రోజులు ఇవ్వండి, ధృతి మీకు తోడుగా ఉంటుంది.</h2>
       </div>
       <div class="fit__grid fit__grid--one" data-sc-in data-sc-stagger="90">
-        <div class="fit__col fit__yes card-l"><h3>ధృతి మీ కోసమే:</h3><ul><li><i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2.5 7.4l2.9 2.9 6-6.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>మీరు యోగాకు కొత్తవారైనా, ఇప్పటికే సాధన చేస్తున్నా</b>యోగాలో ముందు అనుభవం అవసరం లేదు. ప్రతి సాధనను ఒక్కో అడుగుగా నేర్పిస్తాము.</span></li><li><i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2.5 7.4l2.9 2.9 6-6.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>మీకు స్థిరమైన రోజువారీ సాధన కావాలంటే</b>అమావాస్య నుండి పౌర్ణమి వరకు, 21 రోజులు, రోజుకు తొంభై నిమిషాలు.</span></li><li><i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2.5 7.4l2.9 2.9 6-6.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>మీరు 21 రోజులూ హాజరు కాగలిగితే</b>సాధన నిజంగా స్థిరపడాలంటే ప్రతి సెషన్‌కూ హాజరు తప్పనిసరి. ఒకటి మిస్ అయితే, దాన్ని పూర్తి చేయడానికి సాధన సపోర్ట్ మీకు సహాయం చేస్తుంది.</span></li><li><i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2.5 7.4l2.9 2.9 6-6.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>మీరు సాంప్రదాయ పద్ధతిలో నేర్చుకోవాలనుకుంటే</b>సద్గురు గురుకులం సర్టిఫైడ్ హఠ యోగా టీచర్ల నుండి లైవ్‌గా, భంగిమ సవరణలతో.</span></li></ul></div>
+        <div class="fit__col fit__yes card-l"><h3>ధృతి మీ కోసమే:</h3><ul><li><i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2.5 7.4l2.9 2.9 6-6.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>మీరు యోగాకు కొత్తవారైనా, ఇప్పటికే సాధన చేస్తున్నా</b>యోగాలో ముందు అనుభవం అవసరం లేదు. ప్రతి సాధనను ఒక్కో అడుగుగా నేర్పిస్తాము.</span></li><li><i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2.5 7.4l2.9 2.9 6-6.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>మీకు స్థిరమైన రోజువారీ సాధన కావాలంటే</b>అమావాస్య నుండి పౌర్ణమి వరకు, 21 రోజులు, రోజుకు తొంభై నిమిషాలు.</span></li><li><i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2.5 7.4l2.9 2.9 6-6.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>మీరు 21 రోజులూ హాజరు కాగలిగితే</b>ప్రతిరోజూ లైవ్‌లో చేరండి. ఒకటి మిస్ అయితే, దాన్ని పూర్తి చేయడానికి మేము సహాయం చేస్తాము.</span></li><li><i aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2.5 7.4l2.9 2.9 6-6.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>మీరు సాంప్రదాయ పద్ధతిలో నేర్చుకోవాలనుకుంటే</b>సద్గురు గురుకులం సర్టిఫైడ్ హఠ యోగా టీచర్ల నుండి లైవ్‌గా, భంగిమ సవరణలతో.</span></li></ul></div>
         
       </div>
     </div>
@@ -1747,6 +1751,7 @@ document.addEventListener("DOMContentLoaded",function(){
         <li>సాధన సపోర్ట్, 21 రోజులూ మీతోనే</li>
       </ul>
       <a class="cta j-cta j-cta--xl" data-cta href="#register">ఇప్పుడే నమోదు చేసుకోండి <b><span class="dp">₹2,999</span></b></a>
+      <p class="j-refund">జనవరి 9 వరకు రద్దు చేసుకుంటే పూర్తి రీఫండ్</p>
       <p class="j-small">UPI, కార్డ్, నెట్‌బ్యాంకింగ్ లేదా వాలెట్‌తో చెల్లించండి. Razorpay ద్వారా సురక్షితం.</p>
       </div>
     </div>
@@ -1845,7 +1850,7 @@ document.addEventListener("DOMContentLoaded",function(){
       </section>
       <div class="reg__note">
         <p><b>మార్గదర్శకాలు</b></p>
-        <ul><li>యోగాలో ముందు అనుభవం అవసరం లేదు.</li><li>అన్ని సెషన్లకూ హాజరు తప్పనిసరి.</li></ul>
+        <ul><li>యోగాలో ముందు అనుభవం అవసరం లేదు.</li><li>ప్రతిరోజూ లైవ్‌లో చేరండి. ఒకటి మిస్ అయితే, దాన్ని పూర్తి చేయడానికి మేము సహాయం చేస్తాము.</li></ul>
         <p><b>కార్యక్రమ ఫీజు:</b> 21 రోజులు, <span class="dp">₹2,999</span>. సమర్పించిన తర్వాత, ఇక్కడే UPI, కార్డ్ లేదా నెట్‌బ్యాంకింగ్‌తో చెల్లించవచ్చు, Razorpay ద్వారా సురక్షితం. చెల్లింపులో ఏదైనా ఇబ్బంది ఉంటే మా టీమ్ సహాయం చేస్తుంది.</p>
       </div>
       <p class="err" id="regErr" hidden></p>
