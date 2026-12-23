@@ -1509,11 +1509,26 @@ canvas.gl { position: absolute; inset: 0; width: 100%; height: 100%; display: bl
 }
 </style>
 <script id="ux-js">
+/* Full number with its country code, or "" when we must ask for it. Without a code, 10 digits are Indian only for a visitor in India. */
+window.dhPhone=function(v){
+  v=String(v||"").trim(); var d=v.replace(/\D/g,""), tz=""; try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+  var india=!tz||tz==="Asia/Kolkata"||tz==="Asia/Calcutta";
+  if(/^(\+|00)/.test(v)){
+    if(v.charAt(0)!=="+") d=d.slice(2);
+    if(/^91/.test(d)) return /^91[6-9]\d{9}$/.test(d)?"+"+d:"";
+    if(/^(7|8|9(?![56]))\d{9}$/.test(d)) return "+91"+d;
+    return /^[1-9]\d{9,14}$/.test(d)?"+"+d:"";
+  }
+  if(/^0[6-9]\d{9}$/.test(d)) d=d.slice(1);
+  if(/^91[6-9]\d{9}$/.test(d)) return "+"+d;
+  if(india) return /^[6-9]\d{9}$/.test(d)?"+91"+d:"";
+  return /^65[89]\d{7}$/.test(d)||/^[1-9]\d{10,14}$/.test(d)?"+"+d:"";
+};
 /* Blur-first validation: check a field when the visitor leaves it, clear the error as soon as they fix it */
 document.addEventListener("DOMContentLoaded",function(){
   var f=document.getElementById("regForm"); if(!f) return;
   function err(k,on){var el=f.querySelector('[data-err="'+k+'"]'); if(el) el.hidden=!on;}
-  var rules={name:function(v){return v.trim().length>1},phone:function(v){return v.replace(/\D/g,"").length>=10},email:function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())}};
+  var rules={name:function(v){return v.trim().length>1},phone:function(v){return !!dhPhone(v)},email:function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())}};
   Object.keys(rules).forEach(function(k){
     var i=f.querySelector("#f-"+k); if(!i) return;
     i.addEventListener("blur",function(){ if(!i.value) return; var ok=rules[k](i.value); err(k,!ok); i.setAttribute("aria-invalid",ok?"false":"true"); });
@@ -1813,7 +1828,7 @@ document.addEventListener("DOMContentLoaded",function(){
         <h3 class="sec__h"><span>2</span>మీ వివరాలు</h3>
         <div class="fld "><label class="f" for="f-name">పూర్తి పేరు <span class="req">*</span></label><input type="text" id="f-name" name="entry.1560535116" autocomplete="name" required><p class="err" data-err="name" hidden>దయచేసి మీ పేరు నమోదు చేయండి.</p></div>
         <div class="grid2">
-          <div class="fld "><label class="f" for="f-phone">మొబైల్ నంబర్ (వాట్సాప్) <span class="req">*</span></label><input type="tel" id="f-phone" name="entry.893564593" autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210 (లేదా +971, +1 …)" required><p class="err" data-err="phone" hidden>దయచేసి సరైన మొబైల్ నంబర్ నమోదు చేయండి.</p></div>
+          <div class="fld "><label class="f" for="f-phone">మొబైల్ నంబర్ (వాట్సాప్) <span class="req">*</span></label><input type="tel" id="f-phone" name="entry.893564593" autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210 (లేదా +971, +1 …)" required><p class="err" data-err="phone" hidden>దయచేసి మీ మొబైల్ నంబర్‌ను దేశం కోడ్‌తో రాయండి, ఉదాహరణకు +91 లేదా +65.</p></div>
           <div class="fld "><label class="f" for="f-email">ఈమెయిల్ <span class="req">*</span></label><input type="email" id="f-email" name="entry.1740966061" autocomplete="email" placeholder="you@example.com" required><p class="err" data-err="email" hidden>దయచేసి సరైన ఈమెయిల్ నమోదు చేయండి.</p></div>
         </div>
         <div class="grid2">
@@ -3309,7 +3324,7 @@ document.addEventListener("DOMContentLoaded",function(){
     e.preventDefault();
     var name = form.querySelector("#f-name"), phone = form.querySelector("#f-phone"), email = form.querySelector("#f-email");
     var batches = [].slice.call(form.querySelectorAll('input[name="entry.167813074"]:checked'));
-    var okName = name.value.trim().length > 1, okPhone = phone.value.replace(/\D/g, "").length >= 10, okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()), okBatch = batches.length > 0;
+    var okName = name.value.trim().length > 1, okPhone = !!dhPhone(phone.value), okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()), okBatch = batches.length > 0;
     showErr("name", !okName); mark(name, !okName); showErr("phone", !okPhone); mark(phone, !okPhone); showErr("email", !okEmail); mark(email, !okEmail); showErr("batch", !okBatch);
     if (!(okName && okPhone && okEmail && okBatch)) { var first = form.querySelector('[aria-invalid="true"]') || form.querySelector("#f-batch input"); if (first) first.focus(); return; }
     var data = new URLSearchParams();
@@ -3329,8 +3344,8 @@ document.addEventListener("DOMContentLoaded",function(){
       [["Batch", batches.map(function (b) { var lab = b.nextElementSibling; return lab.querySelector("b").textContent + " (" + lab.querySelector("small").textContent + ")"; }).join(", ")], ["WhatsApp", phone.value.trim()], ["Dates", BATCH.range], ["Fee", "" + DP + ""]].forEach(function (r) {
         var dt = document.createElement("dt"), dd = document.createElement("dd"); dt.textContent = r[0]; dd.textContent = r[1]; sum.appendChild(dt); sum.appendChild(dd);
       });
-      var rawPh = phone.value.trim(), digits = rawPh.replace(/\D/g, ""), intl = /^(\+|00)/.test(rawPh) && !/^(\+|00)91/.test(rawPh);
-      var person = { name: name.value.trim(), email: email.value.trim(), contact: intl ? "+" + digits.replace(/^00/, "") : "+91" + digits.slice(-10), phone: digits.slice(-10), batch: BATCH.rangeShort + " " + BATCH.y + " | " + batches.map(function (b) { return b.value; }).join(", ") };
+      var contact = dhPhone(phone.value);
+      var person = { name: name.value.trim(), email: email.value.trim(), contact: contact, phone: contact.slice(-10), batch: BATCH.rangeShort + " " + BATCH.y + " | " + batches.map(function (b) { return b.value; }).join(", ") };
       form.reset(); form.hidden = true;
       if (preview || NEWPAY) { lastPerson = person; showPay(person, batches); return; }
       return startPayment(person);
