@@ -3284,6 +3284,8 @@ document.addEventListener("DOMContentLoaded",function(){
       runs: "21 రోజులు, " + MONTHS[e.m] + " " + e.d + " వరకు",
       range: a.d + (sameMonth ? "" : " " + mon) + " నుండి " + e.d + " " + MONTHS[e.m] + " " + e.y,
       rangeShort: a.d + (sameMonth ? "" : " " + monS) + "–" + e.d + " " + MONTHS[e.m],
+      /* English month for the order note only: the Sadhana Agent reads the batch from it to confirm the seat. */
+      rangeOrder: a.d + "–" + e.d + " " + ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][a.m],
       cohort: mon + (a.y !== 2026 ? " " + a.y : "") + " బ్యాచ్"
     };
   })();
@@ -3345,7 +3347,7 @@ document.addEventListener("DOMContentLoaded",function(){
         var dt = document.createElement("dt"), dd = document.createElement("dd"); dt.textContent = r[0]; dd.textContent = r[1]; sum.appendChild(dt); sum.appendChild(dd);
       });
       var contact = dhPhone(phone.value);
-      var person = { name: name.value.trim(), email: email.value.trim(), contact: contact, phone: contact.slice(-10), batch: BATCH.rangeShort + " " + BATCH.y + " | " + batches.map(function (b) { return b.value; }).join(", ") };
+      var person = { name: name.value.trim(), email: email.value.trim(), contact: contact, phone: contact.slice(-10), batch: BATCH.rangeOrder + " " + BATCH.y + " | " + batches.map(function (b) { return b.value; }).join(", ") };
       form.reset(); form.hidden = true;
       if (preview || NEWPAY) { lastPerson = person; showPay(person, batches); return; }
       return startPayment(person);
